@@ -62,7 +62,7 @@
 <div class="backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')"><div class="modal wide"><div class="modal-head"><h3>Admin dashboard</h3><button class="close" onclick="closeModal('adminModal')">×</button></div><div class="modal-body" id="adminBody"></div></div></div>
 <script>
 // TITIPIN — frontend. Hash routing is used so product links work on GitHub Pages without a server rewrite.
-const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbxKMZkekCidDcB3TX-ug9Yp04cE7F3NBtdYT-L0OrJRws6yn7yzmwHPxJzXbqsbjBEG/exec",WHATSAPP_NUMBER:"62895602258987",STORE_NAME:"TITIPIN",STORE_LOCATION:"Yogyakarta, Indonesia"};
+const CONFIG={API_URL:"PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",WHATSAPP_NUMBER:"6281234567890",STORE_NAME:"TITIPIN",STORE_LOCATION:"Yogyakarta, Indonesia"};
 const API_URL_KEY="jastip_google_apps_script_url";
 function getApiUrl(){return (localStorage.getItem(API_URL_KEY)||CONFIG.API_URL||"").trim().replace(/\/+$/,"")}
 function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(getApiUrl())}
