@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#171717;--muted:#858585;--line:#ececea;--paper:#f7f7f5;--white:#fff;--soft:#f0f0ed;--accent:#e9ff65;--shadow:0 14px 40px #16161612}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:218px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:27px 17px 20px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:9px;padding:0 12px;font:800 19px Manrope;letter-spacing:.22em}.mark{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#171717;color:white;font-size:13px;letter-spacing:0}.brand small{display:block;color:#aaa;font:600 9px "DM Sans";letter-spacing:.16em;margin-top:2px}.nav{display:grid;gap:7px;margin-top:43px}.nav button{border:0;background:transparent;color:#777;text-align:left;display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:12px;font-size:13px;font-weight:600}.nav button:hover{background:#f4f4f2;color:#111}.nav button.active{color:white;background:#111;box-shadow:0 7px 15px #1112}.nav-icon{width:18px;text-align:center;font-size:16px}.promo{margin-top:auto;padding:17px 14px;border-radius:17px;background:#f6f6f3}.promo-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font-size:14px;margin-bottom:13px}.promo strong{font:800 13px Manrope;display:block;line-height:1.4}.promo p{margin:6px 0 12px;color:#858585;font-size:11px;line-height:1.55}.promo button{border:0;border-radius:9px;background:#111;color:#fff;padding:9px 11px;font-size:10px;font-weight:700}.profile{display:flex;align-items:center;gap:10px;padding:18px 7px 0;margin-top:15px;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7f1ef;font-size:17px}.profile strong{display:block;font-size:11px}.profile small{display:block;color:#999;font-size:9px;margin-top:3px}.main{min-width:0;padding:0 34px 48px}.topbar{min-height:83px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line);margin-bottom:27px}.mobile-brand{display:none}.location{display:flex;align-items:center;gap:8px;color:#6f6f6f;font-size:11px;white-space:nowrap}.location strong{color:#333;display:block;margin-bottom:3px}.location small{color:#999;font-size:10px}.top-action{border:0;background:transparent;color:#555;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;white-space:nowrap}.search{margin-left:auto;position:relative;width:min(330px,34vw)}.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;font-size:15px}.search input{width:100%;border:1px solid transparent;outline:none;background:#f1f1ee;border-radius:12px;padding:12px 14px 12px 39px;font-size:11px}.search input:focus{border-color:#ccc;background:#fff}.icon-btn{width:38px;height:38px;border:0;background:transparent;border-radius:12px;font-size:17px;position:relative}.icon-btn:hover{background:#efefec}.count{position:absolute;right:4px;top:3px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;background:var(--accent);border-radius:20px;color:#111;font-size:9px;font-weight:800}.hero{min-height:214px;border-radius:22px;overflow:hidden;display:flex;align-items:center;padding:35px 43px;color:white;background:linear-gradient(90deg,#0d1216e0 0%,#0d121690 47%,#0d121610 100%),url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85") center 48%/cover}.hero-content{max-width:480px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--accent)}.hero h1{font:800 clamp(25px,3.2vw,39px)/1.12 Manrope;margin:11px 0 9px;letter-spacing:-.04em}.hero p{max-width:350px;margin:0;color:#e1e1dd;font-size:11px;line-height:1.65}.hero button{margin-top:19px;border:0;border-radius:10px;background:var(--accent);color:#151515;padding:11px 16px;font-size:10px;font-weight:800}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 17px}.section-head h2{margin:0;font:800 20px Manrope;letter-spacing:-.04em}.section-head p{margin:5px 0 0;color:#999;font-size:10px}.text-link{border:0;background:transparent;color:#555;font-size:10px;font-weight:700}.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;border:1px solid #e8e8e5;background:white;border-radius:10px;padding:10px 15px;color:#777;font-size:10px;font-weight:700}.chip.active{color:white;background:#111;border-color:#111}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px}.toolbar h3{margin:0;font:800 15px Manrope}.toolbar h3 span{color:#999;font-size:10px;margin-left:6px;font-weight:500}.sort{border:1px solid #e8e8e5;background:#fff;border-radius:9px;padding:9px 11px;font-size:10px;color:#555}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{min-width:0;background:#fff;border:1px solid #efefed;border-radius:16px;overflow:hidden;transition:.2s;position:relative}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.photo{height:190px;position:relative;display:grid;place-items:center;background:#f2f2ef;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.card:hover .photo img{transform:scale(1.04)}.tag{position:absolute;left:10px;top:10px;background:var(--accent);color:#222;padding:6px 8px;border-radius:6px;font-size:8px;font-weight:800;text-transform:uppercase}.heart{position:absolute;right:9px;top:9px;width:29px;height:29px;border:0;border-radius:50%;background:#ffffffdf;color:#555;font-size:15px}.heart.liked{color:#e34d62}.info{padding:12px}.category{color:#aaa;font-size:8px;text-transform:uppercase;letter-spacing:.11em;font-weight:800}.info h4{font:700 12px Manrope;margin:6px 0 7px;min-height:31px;line-height:1.35}.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}.price{font-size:12px;font-weight:800}.old{color:#aaa;font-size:9px;text-decoration:line-through}.actions{display:flex;gap:7px;margin-top:12px}.add,.order{border:0;border-radius:8px;padding:9px 8px;font-size:9px;font-weight:800}.add{flex:0 0 35px;background:#f0f0ed;color:#222;font-size:14px}.order{flex:1;background:#111;color:white}.add:hover{background:var(--accent)}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;background:white;border-radius:16px;color:#888;font-size:12px}.empty strong{display:block;color:#222;font:800 15px Manrope;margin-bottom:7px}.features{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.feature-icon{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;background:#f2f2ef}.feature strong{display:block;font-size:10px}.feature small{display:block;color:#999;font-size:9px;margin-top:4px}.footer{padding:30px 0 0;color:#aaa;font-size:9px;display:flex;justify-content:space-between;gap:10px}.mobile-bottom{display:none}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#171717;color:#fff;padding:12px 17px;border-radius:12px;font-size:11px;z-index:100;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.backdrop{position:fixed;inset:0;background:#10101080;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.backdrop.open{display:flex}.modal{width:min(620px,100%);max-height:min(90vh,850px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 25px 90px #0003}.modal.wide{width:min(850px,100%)}.modal-head{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:19px 22px;border-bottom:1px solid var(--line)}.modal-head h3{margin:0;font:800 16px Manrope}.close{width:31px;height:31px;border:0;border-radius:9px;background:#f1f1ee;font-size:17px}.modal-body{padding:21px 22px 24px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:10px;color:#666;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #e5e5e2;border-radius:9px;padding:11px 12px;outline:none;font-size:11px;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:#888}.field textarea{resize:vertical;min-height:75px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.primary{border:0;border-radius:9px;background:#111;color:#fff;padding:12px 16px;font-size:11px;font-weight:800}.secondary{border:1px solid #e4e4e1;border-radius:9px;background:white;color:#333;padding:11px 14px;font-size:10px;font-weight:700}.note{color:#999;font-size:10px;line-height:1.6}.cart-row{display:grid;grid-template-columns:55px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row img{width:55px;height:55px;object-fit:cover;border-radius:9px;background:#f1f1ee}.cart-row strong{display:block;font-size:11px}.cart-row small{display:block;color:#999;font-size:10px;margin-top:5px}.qty{display:flex;align-items:center;gap:7px}.qty button{width:24px;height:24px;border:1px solid #e5e5e2;background:white;border-radius:7px}.qty span{font-size:10px;min-width:12px;text-align:center}.total{display:flex;justify-content:space-between;padding:17px 0;font-size:12px;font-weight:800}.tabs{display:flex;gap:7px;margin-bottom:17px}.tab{border:1px solid #e8e8e5;background:white;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:700}.tab.active{background:#111;color:white;border-color:#111}.admin-list{display:grid;gap:8px}.admin-product{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:11px}.admin-product img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#f2f2ef}.admin-product strong{display:block;font-size:10px}.admin-product small{color:#999;display:block;font-size:9px;margin-top:4px}.admin-actions{display:flex;gap:5px}.admin-actions button{border:1px solid #e7e7e4;background:white;border-radius:7px;padding:7px 8px;font-size:9px}.admin-actions .delete{color:#d43f4e}.pill{display:inline-block;border-radius:20px;padding:4px 7px;background:#f0f0ed;font-size:8px;margin-left:5px}.pill.off{background:#fff0f0;color:#c34b4b}.history{border-bottom:1px solid var(--line);padding:12px 0;font-size:10px}.history strong{display:block;margin-bottom:5px;font-size:11px}.status{position:fixed;right:14px;bottom:13px;z-index:30;padding:7px 10px;background:#fff;border:1px solid var(--line);color:#999;border-radius:9px;font-size:8px;box-shadow:0 4px 15px #00000008}.status.connected{color:#37875b}.status.demo{color:#a2782e}.hidden{display:none!important}
 @media(max-width:1150px){.app{grid-template-columns:195px minmax(0,1fr)}.main{padding:0 24px 40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:180px}}
-@media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:0 18px 85px}.topbar{min-height:68px;gap:11px;margin-bottom:18px}.mobile-brand{display:flex;align-items:center;gap:7px;font:800 15px Manrope;letter-spacing:.16em;white-space:nowrap}.mobile-brand .mark{width:24px;height:24px;font-size:11px}.location,.top-action{display:none}.search{width:auto;flex:1;margin-left:auto}.search input{padding:10px 9px 10px 32px;font-size:10px}.search span{left:11px}.icon-btn{width:34px;height:34px;flex:0 0 34px}.hero{min-height:200px;padding:27px 24px;background-position:60% center}.hero h1{font-size:29px}.section-head{margin-top:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:clamp(145px,42vw,210px)}.info{padding:10px}.info h4{font-size:11px;min-height:29px}.price{font-size:11px}.actions{margin-top:10px}.add,.order{padding:9px 6px;font-size:8px}.features{grid-template-columns:1fr;gap:8px}.feature{padding:11px}.mobile-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:fixed;bottom:0;left:0;right:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line)}.mobile-bottom button{border:0;background:transparent;color:#888;font-size:9px;display:grid;justify-items:center;gap:4px}.mobile-bottom button span{font-size:17px}.mobile-bottom button.active{color:#111;font-weight:800}.status{bottom:74px}}
+@media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:0 18px 85px}.topbar{min-height:68px;gap:11px;margin-bottom:18px}.mobile-brand{display:flex;align-items:center;gap:7px;font:800 15px Manrope;letter-spacing:.16em;white-space:nowrap}.mobile-brand .mark{width:24px;height:24px;font-size:11px}.location,.top-action{display:none}.search{width:auto;flex:1;margin-left:auto}.search input{padding:10px 9px 10px 32px;font-size:10px}.search span{left:11px}.icon-btn{width:34px;height:34px;flex:0 0 34px}.hero{min-height:200px;padding:27px 24px;background-position:60% center}.hero h1{font-size:29px}.section-head{margin-top:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:clamp(145px,42vw,210px)}.info{padding:10px}.info h4{font-size:11px;min-height:29px}.price{font-size:11px}.actions{margin-top:10px}.add,.order{padding:9px 6px;font-size:8px}.features{grid-template-columns:1fr;gap:8px}.feature{padding:11px}.mobile-bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:fixed;bottom:0;left:0;right:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line)}.mobile-bottom button{border:0;background:transparent;color:#888;font-size:9px;display:grid;justify-items:center;gap:4px}.mobile-bottom button span{font-size:17px}.mobile-bottom button.active{color:#111;font-weight:800}.status{bottom:74px}}
 @media(max-width:420px){.main{padding-left:12px;padding-right:12px}.hero{min-height:190px;padding:22px 19px}.hero h1{font-size:26px}.hero p{font-size:10px;max-width:255px}.section-head h2{font-size:18px}.photo{height:150px}.info h4{font-size:10px}.form-grid{grid-template-columns:1fr}.modal-body{padding:17px}.modal-head{padding:16px 17px}.footer{flex-direction:column}}
 
 /* Product detail, routed cart and multi-image admin controls */
@@ -16,6 +16,29 @@
 @media(max-width:800px){.detail-layout{grid-template-columns:1fr;gap:18px}.detail-main-image{height:min(95vw,520px);min-height:260px}.detail-info{padding:0}.detail-info h1{font-size:27px}.cart-layout{grid-template-columns:1fr}.cart-panel,.checkout-panel{padding:15px}.cart-heading{align-items:start}.cart-line{grid-template-columns:62px minmax(0,1fr) auto;gap:10px}.cart-line img{width:62px;height:70px}.detail-actions{position:sticky;bottom:75px;background:#f7f7f5ed;padding:9px 0 5px;z-index:10}.page-view{padding-bottom:15px}.variant-fields{grid-template-columns:1fr 1fr}.variant-fields .field:first-child{grid-column:1/-1}}
 @media(max-width:420px){.detail-main-image{min-height:230px}.thumb{width:65px;height:70px;flex-basis:65px}.cart-line{grid-template-columns:55px minmax(0,1fr)}.cart-line img{width:55px;height:62px}.cart-line-actions{grid-column:2;display:flex;justify-content:space-between;align-items:center;width:100%}.detail-actions{grid-template-columns:1fr}.variant-fields{grid-template-columns:1fr 1fr}.upload-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr))}.upload-thumb{height:76px}}
 
+
+[hidden]{display:none!important}
+.admin-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:12px 0}
+.admin-filters input,.admin-filters select{font:inherit;border:1px solid #ccc;border-radius:8px;padding:8px;max-width:100%}
+.admin-filters input{flex:1;min-width:140px}
+.wa-link{display:block;text-align:center;text-decoration:none;margin-top:10px}
+.status button{background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid #537cba;outline-offset:2px}
+
+.gallery-frame{position:relative}
+.gallery-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery-track::-webkit-scrollbar{display:none}
+@media(pointer:fine){.gallery-track[tabindex]{cursor:grab}.gallery-track.dragging{cursor:grabbing}}
+.gallery-track.dragging{scroll-snap-type:none;user-select:none}
+.gallery-slide{position:relative;flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.gallery-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;color:#595953}
+.gallery-slide img{position:relative;display:block;background:#efefeb}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #0002;border-radius:50%;background:#fffffff2;color:#171717;font:26px/1 sans-serif;box-shadow:0 2px 9px #0001}
+.gallery-arrow.prev{left:10px}.gallery-arrow.next{right:10px}
+.gallery-arrow:disabled{opacity:.35;cursor:default}
+.gallery-caption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:10px 2px 0;font-size:12px;color:#666}
+.gallery-caption span:first-child{font-weight:700;color:#252525}
+.thumb-strip{position:relative}
 </style>
 </head>
 <body>
@@ -39,7 +62,7 @@
       <div class="location"><span>⌖</span><div><strong id="storeLocation">Yogyakarta, Indonesia</strong><small>Shopping destination</small></div></div>
       <button class="top-action" onclick="toast('Titik pengambilan dikonfirmasi admin.')">▣ &nbsp; Pick up ⌄</button>
       <button class="top-action" onclick="setCategory('Best deals')">♧ &nbsp; Best deals ⌄</button>
-      <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search for anything..."></div>
+      <div class="search"><span>⌕</span><input id="searchInput" aria-label="Cari produk" type="search" placeholder="Search for anything..."></div>
       <button class="icon-btn" title="Admin" onclick="openAdmin()">☷</button>
       <button class="icon-btn" title="Keranjang" onclick="openCart()">🛒<span class="count" id="cartCount">0</span></button>
     </header>
@@ -47,7 +70,7 @@
     <section class="hero"><div class="hero-content"><div class="eyebrow">CURATED FINDS · PERSONAL SHOPPING</div><h1>Good finds.<br>Better brought home.</h1><p>Temukan produk pilihan dari berbagai tempat. Kamu pilih, kami bantu titipkan.</p><button onclick="scrollToCatalog()">Explore collection &nbsp; ↗</button></div></section>
     <section class="section-head"><div><h2>Find your favourites</h2><p>Produk pilihan yang siap kamu titipkan</p></div><button class="text-link" onclick="setCategory('All products')">View all products ↗</button></section>
     <div class="chips" id="categoryRow"></div>
-    <section id="catalogSection"><div class="toolbar"><h3 id="catalogTitle">Popular products <span id="productCount">(0 items)</span></h3><select class="sort" id="sortSelect"><option value="featured">Sort: Featured</option><option value="newest">Newest first</option><option value="priceLow">Price: Low to high</option><option value="priceHigh">Price: High to low</option></select></div><div class="grid" id="productGrid"></div></section>
+    <section id="catalogSection"><div class="toolbar"><h3 id="catalogTitle">Popular products <span id="productCount">(0 items)</span></h3><select class="sort" id="sortSelect" aria-label="Urutkan produk"><option value="featured">Sort: Featured</option><option value="newest">Newest first</option><option value="priceLow">Price: Low to high</option><option value="priceHigh">Price: High to low</option></select></div><div class="grid" id="productGrid"></div></section>
     <section class="features"><div class="feature"><div class="feature-icon">✦</div><div><strong>Curated products</strong><small>Produk pilihan, diperbarui admin</small></div></div><div class="feature"><div class="feature-icon">☏</div><div><strong>Easy WhatsApp order</strong><small>Konfirmasi pesanan langsung dengan admin</small></div></div><div class="feature"><div class="feature-icon">♡</div><div><strong>Personal service</strong><small>Informasi ketersediaan dan pengambilan</small></div></div></section>
     <footer class="footer"><span>© <span id="year"></span> TITIPIN. Made for good finds.</span><span>Questions? Chat us on WhatsApp.</span></footer>
     </div>
@@ -55,17 +78,17 @@
     <section id="cartPage" class="page-view" hidden></section>
   </main>
 </div>
-<nav class="mobile-bottom"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="explore"><span>⌕</span>Explore</button><button data-view="favorites"><span>♡</span>Saved</button><button onclick="openCart()"><span>🛒</span>Bag</button></nav>
-<div class="status demo" id="backendStatus">● Demo preview</div><div class="toast" id="toast"></div><iframe name="gasFrame" id="gasFrame" title="Backend response" style="display:none"></iframe>
-<div class="backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modal-head"><h3>Your shopping bag</h3><button class="close" onclick="closeModal('cartModal')">×</button></div><div class="modal-body" id="cartBody"></div></div></div>
-<div class="backdrop" id="ordersModal" onclick="backdropClose(event,'ordersModal')"><div class="modal"><div class="modal-head"><h3>Order activity</h3><button class="close" onclick="closeModal('ordersModal')">×</button></div><div class="modal-body" id="ordersBody"></div></div></div>
-<div class="backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')"><div class="modal wide"><div class="modal-head"><h3>Admin dashboard</h3><button class="close" onclick="closeModal('adminModal')">×</button></div><div class="modal-body" id="adminBody"></div></div></div>
+<nav class="mobile-bottom"><button onclick="orders()"><span>▤</span>Riwayat</button><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="explore"><span>⌕</span>Explore</button><button data-view="favorites"><span>♡</span>Saved</button><button onclick="openCart()"><span>🛒</span>Bag</button></nav>
+<div class="status demo" id="backendStatus" role="status">Memuat katalog…</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modal-head"><h3>Your shopping bag</h3><button aria-label="Tutup" class="close" onclick="closeModal('cartModal')">×</button></div><div class="modal-body" id="cartBody"></div></div></div>
+<div class="backdrop" id="ordersModal" onclick="backdropClose(event,'ordersModal')"><div class="modal" role="dialog" aria-modal="true" aria-label="Riwayat WhatsApp"><div class="modal-head"><h3>Riwayat WhatsApp</h3><button aria-label="Tutup" class="close" onclick="closeModal('ordersModal')">×</button></div><div class="modal-body" id="ordersBody"></div></div></div>
+<div class="backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')"><div class="modal wide" role="dialog" aria-modal="true" aria-label="Dashboard admin"><div class="modal-head"><h3>Admin dashboard</h3><button aria-label="Tutup" class="close" onclick="closeModal('adminModal')">×</button></div><div class="modal-body" id="adminBody"></div></div></div>
 <script>
 // TITIPIN — frontend. Hash routing is used so product links work on GitHub Pages without a server rewrite.
-const CONFIG={API_URL:"PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",WHATSAPP_NUMBER:"6281234567890",STORE_NAME:"TITIPIN",STORE_LOCATION:"Yogyakarta, Indonesia"};
+const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbxKMZkekCidDcB3TX-ug9Yp04cE7F3NBtdYT-L0OrJRws6yn7yzmwHPxJzXbqsbjBEG/exec",WHATSAPP_NUMBER:"62895602258987",STORE_NAME:"TITIPIN",STORE_LOCATION:"Yogyakarta, Indonesia"};
 const API_URL_KEY="jastip_google_apps_script_url";
-function getApiUrl(){return (localStorage.getItem(API_URL_KEY)||CONFIG.API_URL||"").trim().replace(/\/+$/,"")}
-function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(getApiUrl())}
+function getApiUrl(){return (stored(API_URL_KEY)||CONFIG.API_URL||"").trim().replace(/\/+$/,"")}
+function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i.test(getApiUrl())}
 const DEMO=[
 {id:"demo-1",name:"Essential Cotton T-Shirt",category:"Fashion",price:129000,originalPrice:159000,description:"Kaos basic berbahan cotton yang nyaman untuk daily wear.",imageUrl:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",stock:12,tag:"Best seller",active:true,createdAt:"2026-12-01"},
 {id:"demo-2",name:"Classic Everyday Sneakers",category:"Shoes",price:385000,originalPrice:450000,description:"Sneakers kasual dengan desain minimalis.",imageUrl:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",stock:5,tag:"Special price",active:true,createdAt:"2026-12-03"},
@@ -75,75 +98,529 @@ const DEMO=[
 {id:"demo-6",name:"Weekend Running Shoes",category:"Shoes",price:520000,originalPrice:599000,description:"Sepatu ringan untuk aktivitas dan olahraga.",imageUrl:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80",stock:3,tag:"Best deal",active:true,createdAt:"2026-12-02"},
 {id:"demo-7",name:"Everyday Tote Bag",category:"Bags",price:145000,originalPrice:0,description:"Tote bag serbaguna untuk berbagai kebutuhan.",imageUrl:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80",stock:10,tag:"",active:true,createdAt:"2026-11-28"},
 {id:"demo-8",name:"Modern Sunglasses",category:"Accessories",price:175000,originalPrice:210000,description:"Kacamata dengan siluet modern dan ringan.",imageUrl:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",stock:7,tag:"Trending",active:true,createdAt:"2026-12-04"}];
-let products=[],category="All products",view="home",favorites=JSON.parse(localStorage.getItem("jastip_favorites")||"[]"),cart=JSON.parse(localStorage.getItem("jastip_cart")||"[]"),orderHistory=JSON.parse(localStorage.getItem("jastip_orders")||"[]"),adminPassword="",adminProducts=[],adminTab="list";
+const demoBags = DEMO.find(p => p.id === "demo-3");
+const demoTote = DEMO.find(p => p.id === "demo-7");
+demoBags.variants = [
+  {id:"shoulder", name:"Shoulder bag", price:demoBags.price, stock:demoBags.stock, images:[{url:demoBags.imageUrl}]},
+  {id:"tote", name:"Tote bag", price:demoTote.price, stock:demoTote.stock, images:[{url:demoTote.imageUrl}]}
+];
+demoBags.name = "Pilihan Tas Harian";
+demoBags.description = "Geser foto untuk melihat model shoulder bag dan tote bag.";
+demoBags.price = Math.min(...demoBags.variants.map(v => v.price));
+demoBags.stock = demoBags.variants.reduce((sum,v) => sum + v.stock,0);
+let catalogState = "loading", storePhone = "", adminQuery = "", adminFilter = "all";
+let checkoutDraft = {}, cartNotice = "", reviewLink = null, checkoutBusy = false;
+let savingProduct = false, processingImages = 0, catalogRequest = 0;
+function stored(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function storedList(key) {
+  try { const items = JSON.parse(stored(key)); return Array.isArray(items) ? items : []; }
+  catch { return []; }
+}
+function phoneNumber(raw) {
+  let value = String(raw || "").trim().replace(/[ ()-]/g, "").replace(/^\+/, "");
+  if (value.startsWith("0")) value = "62" + value.slice(1);
+  return /^[1-9]\d{7,14}$/.test(value) ? value : "";
+}
+function actionArg(value) { return esc(JSON.stringify(String(value))); }
+function uniqueId() { return Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,"0")).join(""); }
+
+let products=[],category="All products",view="home",favorites=storedList("jastip_favorites"),cart=storedList("jastip_cart").filter(x => x && typeof x.id === "string" && Number.isSafeInteger(+x.qty) && +x.qty > 0).map(x => ({...x, qty: +x.qty})),orderHistory=storedList("jastip_orders").filter(x => x && Array.isArray(x.items)),adminPassword="",adminProducts=[],adminTab="list";
 let activeProductId="",activeProductVariantId="",activeProductImageIndex=0,formImages=[],formVariants=[];
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0)}
 function toast(s){let el=$("toast");el.textContent=s;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
-function openModal(id){$(id).classList.add("open");document.body.style.overflow="hidden"}function closeModal(id){$(id).classList.remove("open");document.body.style.overflow=""}function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+let adminSession=0;
+let modalTrigger;
+function openModal(id) {
+  modalTrigger = document.activeElement;
+  $(id).classList.add("open");
+  document.body.style.overflow="hidden";
+  $(id).querySelector(".close")?.focus();
+}
+function closeModal(id) {
+  if (id==="adminModal" && savingProduct) {toast("Tunggu hingga penyimpanan selesai."); return;}
+  if (id==="adminModal") {adminSession++;adminPassword=""; adminProducts=[]; $("adminBody").replaceChildren();}
+  $(id).classList.remove("open");
+  document.body.style.overflow="";
+  if(modalTrigger?.isConnected) modalTrigger.focus();
+}
+function backdropClose(event,id) { if(event.target.id===id)closeModal(id); }
+document.addEventListener("keydown",event=>{
+  const dialog=document.querySelector(".backdrop.open");
+  if(!dialog || event.key!=="Tab")return;
+  const controls=[...dialog.querySelectorAll("button:not(:disabled),input:not(:disabled),select,textarea,a[href]")].filter(el=>el.offsetParent && !el.closest("[inert]"));
+  if(!controls.length)return;
+  const first=controls[0], last=controls[controls.length-1];
+  if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+});
 function scrollToCatalog(){if(location.hash!=="#/")navigate("/");setTimeout(()=>$ ("catalogSection").scrollIntoView({behavior:"smooth"}),30)}
 function slugify(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function productPath(p){return `/product/${slugify(p.name)}--${encodeURIComponent(p.id)}`}
 function navigate(path){const h="#"+(path.startsWith("/")?path:"/"+path);if(location.hash===h)renderRoute();else location.hash=h}
 function productImages(p){let a=Array.isArray(p?.images)?p.images.filter(x=>x&&x.url):[];if(!a.length&&p?.imageUrl)a=[{url:p.imageUrl,name:p.name}];return a}
 function variantsOf(p){return Array.isArray(p?.variants)?p.variants.filter(v=>v&&v.name).map((v,i)=>({...v,id:String(v.id||`variant-${i+1}`),price:Number(v.price??p.price)||0,stock:Number(v.stock??p.stock)||0,images:Array.isArray(v.images)?v.images:[]})):[]}
-function defaultVariant(p){return variantsOf(p)[0]||{id:"default",name:"Standard",price:Number(p.price)||0,stock:Number(p.stock)||0,images:[]}}
-function variantById(p,id){return variantsOf(p).find(v=>String(v.id)===String(id))||defaultVariant(p)}
+function defaultVariant(p){const vs=variantsOf(p);return vs.find(v=>v.stock>0)||vs[0]||{id:"default",name:"Standard",price:Number(p.price)||0,stock:Number(p.stock)||0,images:[]}}
+function variantById(p, id) {
+  const vs = variantsOf(p);
+  return vs.length ? vs.find(v => v.id === String(id)) : (id === "default" ? defaultVariant(p) : null);
+}
 function imageForCard(p){const imgs=productImages(p);if(imgs.length)return imgs[0].url;const v=defaultVariant(p);return v.images?.[0]?.url||p.imageUrl||""}
 function priceForProduct(p){const vs=variantsOf(p);return vs.length?Math.min(...vs.map(v=>Number(v.price)||0)):Number(p.price)||0}
-function saveLocal(){localStorage.setItem("jastip_favorites",JSON.stringify(favorites));localStorage.setItem("jastip_cart",JSON.stringify(cart));localStorage.setItem("jastip_orders",JSON.stringify(orderHistory));updateCount()}
+function saveLocal() {
+  updateCount();
+  try {
+    localStorage.setItem("jastip_favorites", JSON.stringify(favorites));
+    localStorage.setItem("jastip_cart", JSON.stringify(cart));
+    localStorage.setItem("jastip_orders", JSON.stringify(orderHistory));
+  } catch { toast("Penyimpanan perangkat tidak tersedia. Data hanya tersimpan selama halaman terbuka."); }
+}
 function updateCount(){$("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||0),0)}
-function jsonp(action){return new Promise((resolve,reject)=>{if(!configured())return reject(Error("URL Web App belum diatur."));let cb="jastip_"+Date.now()+Math.floor(Math.random()*1000),s=document.createElement("script"),timer=setTimeout(()=>finish(Error("Request timeout")),20000);function finish(err,data){clearTimeout(timer);delete window[cb];s.remove();err?reject(err):resolve(data)}window[cb]=d=>finish(null,d);s.onerror=()=>finish(Error("Tidak dapat mengakses Apps Script. Periksa deployment dan izin akses Anyone."));s.src=getApiUrl()+"?action="+encodeURIComponent(action)+"&callback="+cb+"&t="+Date.now();document.body.appendChild(s)})}
-function post(payload){return new Promise((resolve,reject)=>{if(!configured())return reject(Error("URL Web App belum diatur."));let frame=$("gasFrame"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+Date.now()+"_"+Math.random().toString(36).slice(2);payload={...payload,requestId};form.method="POST";form.action=getApiUrl();form.target="gasFrame";form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();clearTimeout(timer)}function receive(e){if(!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},90000);form.submit()})}
-async function saveBackendUrl(){let input=$("apiUrlInput"),message=$("apiUrlMessage"),url=(input?.value||"").trim().replace(/\/+$/ ,"");if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url)){message.textContent="URL tidak valid. Gunakan URL Web App Google Apps Script yang berakhiran /exec.";return}localStorage.setItem(API_URL_KEY,url);message.textContent="Menguji koneksi ke Google Apps Script...";$("backendStatus").textContent="● Testing backend...";$("backendStatus").className="status demo";try{let result=await jsonp("health");if(!result.success)throw Error(result.message||"Backend belum merespons dengan benar.");$("backendStatus").textContent="● Connected to Google Apps Script";$("backendStatus").className="status connected";await load();loginScreen("Backend berhasil terhubung. Silakan masukkan password admin.");toast("Backend berhasil terhubung.")}catch(err){$("backendStatus").textContent="● Backend connection failed";$("backendStatus").className="status demo";message.textContent=err.message}}
-async function load(){$("storeLocation").textContent=CONFIG.STORE_LOCATION;if(!configured()){products=DEMO.slice();$("backendStatus").textContent="● Demo preview — backend belum dihubungkan";$("backendStatus").className="status demo"}else{$("backendStatus").textContent="● Menghubungkan database...";try{let d=await jsonp("catalog");if(!d.success)throw Error(d.message);products=d.products||[];$("backendStatus").textContent="● Connected to Google Sheets";$("backendStatus").className="status connected"}catch(e){products=DEMO.slice();$("backendStatus").textContent="● Backend gagal — demo preview";$("backendStatus").className="status demo";toast("Katalog demo ditampilkan. Periksa URL Apps Script.")}}renderCategories();render();renderRoute()}
+function jsonp(action, url=getApiUrl()){return new Promise((resolve,reject)=>{if(!url)return reject(Error("URL Web App belum diatur."));let cb="jastip_"+uniqueId(),s=document.createElement("script"),timer=setTimeout(()=>finish(Error("Request timeout")),20000);function finish(err,data){clearTimeout(timer);delete window[cb];s.remove();err?reject(err):resolve(data)}window[cb]=d=>finish(null,d);s.onerror=()=>finish(Error("Tidak dapat mengakses Apps Script. Periksa deployment dan izin akses Anyone."));s.src=url+"?action="+encodeURIComponent(action)+"&callback="+cb+"&t="+Date.now();document.body.appendChild(s)})}
+function post(payload){return new Promise((resolve,reject)=>{if(!configured())return reject(Error("URL Web App belum diatur."));let frame=document.createElement("iframe"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+uniqueId();frame.name=requestId;frame.hidden=true;document.body.appendChild(frame);payload={...payload,requestId};form.method="POST";form.action=getApiUrl();form.target=requestId;form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();frame.remove();clearTimeout(timer)}function receive(e){if(!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(e.origin)||!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},90000);form.submit()})}
+async function saveBackendUrl() {
+  const url=$("apiUrlInput").value.trim().replace(/\/+$/, "");
+  const message=$("apiUrlMessage");
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)){
+    message.textContent="Masukkan URL Web App yang berakhiran /exec."; return;
+  }
+  const button=$("testBackend");
+  button.disabled=true;
+  message.textContent="Memeriksa akses ke katalog toko…";
+  try {
+    const data=await jsonp("catalog",url);
+    if(!data.success || !Array.isArray(data.products))throw Error(data.message || "Katalog belum dapat dibaca.");
+    if(!message.isConnected)return;
+    localStorage.setItem(API_URL_KEY,url);
+    catalogRequest++;
+    products=data.products;
+    storePhone=phoneNumber(data.whatsapp || CONFIG.WHATSAPP_NUMBER);
+    catalogState="live";
+    reconcileCart();
+    $("backendStatus").className="status connected";
+    $("backendStatus").textContent="● Terhubung";
+    renderCategories();renderRoute();
+    loginScreen("Backend berhasil terhubung. Silakan masukkan password admin.");
+    $("adminPass").focus();
+  } catch(error) { message.textContent=error.message; }
+  finally { button.disabled=false; }
+}
+async function load() {
+  const request = ++catalogRequest;
+  $("storeLocation").textContent = CONFIG.STORE_LOCATION;
+  const status = $("backendStatus");
+  catalogState = "loading";
+  status.textContent = "Memuat katalog…";
+  try {
+    if (configured()) {
+      const data = await jsonp("catalog");
+      if (request !== catalogRequest) return false;
+      if (!data.success || !Array.isArray(data.products)) throw Error(data.message || "Katalog belum tersedia.");
+      products = data.products;
+      storePhone = phoneNumber(data.whatsapp || CONFIG.WHATSAPP_NUMBER);
+      catalogState = "live";
+      reconcileCart();
+      status.textContent = "● Terhubung";
+    } else {
+      products = DEMO.slice();
+      catalogState = "demo";
+      status.textContent = "Pratinjau katalog · Pemesanan belum aktif";
+    }
+  } catch (error) {
+    if (request !== catalogRequest) return false;
+    catalogState = "error";
+    products = [];
+    status.innerHTML = 'Katalog belum terhubung · <button onclick="load()">Coba lagi</button>';
+  }
+  status.className = "status " + (catalogState === "live" ? "connected" : "demo");
+  renderCategories();
+  renderRoute();
+  return catalogState === "live";
+}
+function reconcileCart() {
+  const next = [];
+  const notes = [];
+  for (const item of cart) {
+    const product = products.find(p => p.id === item.id && p.active !== false);
+    const variant = product && variantById(product, item.variantId || "default");
+    if (!variant || variant.stock <= 0) {
+      notes.push((product?.name || item.name || "Produk") + " sudah tidak tersedia.");
+      continue;
+    }
+    const qty = Math.min(item.qty, variant.stock);
+    if (qty < item.qty) notes.push(product.name + " disesuaikan menjadi " + qty + " sesuai stok.");
+    next.push({...item, qty});
+  }
+  cart = next;
+  if (notes.length) cartNotice = [...new Set(notes)].join(" ");
+  saveLocal();
+}
 function renderCategories(){let cats=[...new Set(products.filter(p=>p.active!==false).map(p=>p.category).filter(Boolean))].sort(),fixed=["All products","Best deals","New arrivals"];$("categoryRow").innerHTML=[...fixed,...cats.filter(x=>!fixed.includes(x))].map(c=>`<button class="chip ${category===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");$("categoryRow").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>setCategory(b.dataset.cat))}
 function setCategory(c){category=c;renderCategories();render();if(c!=="All products")scrollToCatalog()}
 function visible(){let q=$("searchInput").value.trim().toLowerCase(),a=products.filter(p=>p.active!==false);if(view==="favorites")a=a.filter(p=>favorites.includes(p.id));if(category==="Best deals")a=a.filter(p=>Number(p.originalPrice)>priceForProduct(p)&&Number(p.originalPrice)>0);else if(category==="New arrivals")a.sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));else if(category!=="All products")a=a.filter(p=>p.category===category);if(q)a=a.filter(p=>`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(q));let sort=$("sortSelect").value;if(sort==="newest")a.sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));if(sort==="priceLow")a.sort((x,y)=>priceForProduct(x)-priceForProduct(y));if(sort==="priceHigh")a.sort((x,y)=>priceForProduct(y)-priceForProduct(x));return a}
-function render(){let a=visible();$("productCount").textContent=`(${a.length} items)`;$("catalogTitle").childNodes[0].textContent=view==="favorites"?"Your favourites ":category==="Best deals"?"Best deals ":category==="New arrivals"?"New arrivals ":category==="All products"?"Popular products ":category+" ";$("productGrid").innerHTML=a.length?a.map(p=>{let liked=favorites.includes(p.id),price=priceForProduct(p),sale=Number(p.originalPrice)>price&&Number(p.originalPrice)>0,photo=imageForCard(p),vs=variantsOf(p);return `<article class="card"><div class="photo"><button class="card-photo-button" aria-label="Lihat detail ${esc(p.name)}" onclick="openProduct('${esc(p.id)}')"><img src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#efefeb,#deded8)'"></button><span class="tag" ${p.tag?'':'hidden'}>${esc(p.tag||'')}</span><button class="heart ${liked?'liked':''}" onclick="event.stopPropagation();toggleFavorite('${esc(p.id)}')">${liked?'♥':'♡'}</button></div><div class="info"><div class="category">${esc(p.category||'General')}</div><h4><button class="card-title-button" onclick="openProduct('${esc(p.id)}')">${esc(p.name)}</button></h4><div class="price-row"><span class="price">${vs.length?'Mulai dari ':''}${money(price)}</span>${sale?`<span class="old">${money(p.originalPrice)}</span>`:''}</div><div class="actions"><button class="add" title="Tambah ke keranjang" onclick="quickAdd('${esc(p.id)}')">＋</button><button class="order" onclick="openProduct('${esc(p.id)}')">Order via WhatsApp</button></div></div></article>`}).join(""):`<div class="empty"><strong>${view==="favorites"?"No favourites yet":"No products found"}</strong>${view==="favorites"?"Tap the heart icon to save a product.":"Coba kata kunci atau kategori lain."}</div>`}
+function render(){if(catalogState==="error"){$("productGrid").innerHTML='<div class="empty"><strong>Katalog belum dapat dimuat</strong><button class="secondary" onclick="load()">Coba lagi</button></div>';$("productCount").textContent="";return}let a=visible();$("productCount").textContent=`(${a.length} items)`;$("catalogTitle").childNodes[0].textContent=view==="favorites"?"Your favourites ":category==="Best deals"?"Best deals ":category==="New arrivals"?"New arrivals ":category==="All products"?"Popular products ":category+" ";$("productGrid").innerHTML=a.length?a.map(p=>{let liked=favorites.includes(p.id),price=priceForProduct(p),sale=Number(p.originalPrice)>price&&Number(p.originalPrice)>0,photo=imageForCard(p),vs=variantsOf(p);return `<article class="card"><div class="photo"><button class="card-photo-button" aria-label="Lihat detail ${esc(p.name)}" onclick="openProduct(${actionArg(p.id)})"><img src="${esc(photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#efefeb,#deded8)'"></button><span class="tag" ${p.tag?'':'hidden'}>${esc(p.tag||'')}</span><button aria-label="Simpan ${esc(p.name)}" aria-pressed="${liked}" class="heart ${liked?'liked':''}" onclick="event.stopPropagation();toggleFavorite(${actionArg(p.id)})">${liked?'♥':'♡'}</button></div><div class="info"><div class="category">${esc(p.category||'General')}</div><h4><button class="card-title-button" onclick="openProduct(${actionArg(p.id)})">${esc(p.name)}</button></h4><div class="price-row"><span class="price">${vs.length?'Mulai dari ':''}${money(price)}</span>${sale?`<span class="old">${money(p.originalPrice)}</span>`:''}</div><div class="actions"><button class="add" ${(!vs.length && (p.stock<=0 || catalogState!=="live"))?'disabled':''} aria-label="${vs.length?'Pilih varian':'Tambah ke keranjang'}" title="${vs.length?'Pilih varian':'Tambah ke keranjang'}" onclick="quickAdd(${actionArg(p.id)})">＋</button><button class="order" onclick="openProduct(${actionArg(p.id)})">Lihat produk</button></div></div></article>`}).join(""):`<div class="empty"><strong>${view==="favorites"?"No favourites yet":"No products found"}</strong>${view==="favorites"?"Tap the heart icon to save a product.":"Coba kata kunci atau kategori lain."}</div>`}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveLocal();render()}
-function quickAdd(id){let p=products.find(x=>x.id===id);if(!p)return;let v=defaultVariant(p);addToCart(id,v.id);}
+function quickAdd(id){let p=products.find(x=>x.id===id);if(!p)return;if(variantsOf(p).length){openProduct(id);return}addToCart(id,"default");}
 function cartKey(item){return `${item.id}::${item.variantId||"default"}`}
-function addToCart(id,variantId="default",qty=1){let p=products.find(x=>x.id===id);if(!p)return;let v=variantById(p,variantId);if(v.stock<=0){toast("Varian ini sedang habis.");return}let item=cart.find(x=>cartKey(x)===`${id}::${variantId}`);if(item){if(v.stock>0&&item.qty+qty>v.stock){toast("Jumlah melebihi stok varian.");return}item.qty+=qty}else cart.push({id,variantId:String(variantId||"default"),qty});saveLocal();toast("Produk ditambahkan ke keranjang.")}
+function addToCart(id,variantId="default",qty=1){let p=products.find(x=>x.id===id);if(!p)return;let v=variantById(p,variantId);if(catalogState!=="live"){toast("Pemesanan aktif setelah katalog toko terhubung.");return false}if(!v||v.stock<=0||qty>v.stock){toast("Varian ini sedang habis.");return}let item=cart.find(x=>cartKey(x)===`${id}::${variantId}`);if(item){if(v.stock>0&&item.qty+qty>v.stock){toast("Jumlah melebihi stok varian.");return}item.qty+=qty}else cart.push({id,name:p.name,variantId:String(variantId||"default"),qty});saveLocal();toast("Produk ditambahkan ke keranjang.");return true}
 function openProduct(id){let p=products.find(x=>x.id===id);if(!p)return;activeProductId=id;activeProductVariantId=defaultVariant(p).id;activeProductImageIndex=0;navigate(productPath(p))}
-function selectedProductImages(p,v){let imgs=Array.isArray(v?.images)&&v.images.length?v.images:productImages(p);if(!imgs.length&&p.imageUrl)imgs=[{url:p.imageUrl}];return imgs}
-function selectVariant(id){activeProductVariantId=id;activeProductImageIndex=0;renderProductPage()}
-function selectProductImage(index){activeProductImageIndex=index;renderProductPage()}
-function renderProductPage(){let p=products.find(x=>x.id===activeProductId);if(!p){$("productPage").innerHTML='<div class="cart-empty"><h2>Produk tidak ditemukan</h2><p>Produk mungkin sudah tidak tersedia.</p><button class="primary" onclick="navigate(\'/\')">Kembali ke katalog</button></div>';return}let vs=variantsOf(p),v=variantById(p,activeProductVariantId),imgs=selectedProductImages(p,v),current=imgs[Math.min(activeProductImageIndex,imgs.length-1)]||{url:imageForCard(p)},stock=Number(v.stock)||0,price=Number(v.price)||0;$("productPage").innerHTML=`<div class="crumbs"><button onclick="navigate('/')">Home</button><span>›</span><button onclick="navigate('/')">${esc(p.category||'Products')}</button><span>›</span><span>${esc(p.name)}</span></div><div class="detail-layout"><div class="detail-gallery"><div class="detail-main-image"><img src="${esc(current.url||'')}" alt="${esc(p.name)}" onerror="this.style.opacity='.15'"></div><div class="thumb-strip">${imgs.map((im,i)=>`<button class="thumb ${i===activeProductImageIndex?'active':''}" onclick="selectProductImage(${i})"><img src="${esc(im.url)}" alt="Foto ${i+1}"></button>`).join('')}</div></div><div class="detail-info"><div class="category">${esc(p.category||'General')}</div><h1>${esc(p.name)}</h1><div class="detail-price">${money(price)}</div>${p.originalPrice>price?`<div class="detail-old">${money(p.originalPrice)}</div>`:''}<div class="detail-meta"><span class="detail-stock">${stock>0?`● Stok ${stock}`:'● Stok habis'}</span><span>${vs.length?`${vs.length} pilihan varian`:''}</span></div>${vs.length?`<div class="variant-title">Pilih varian</div><div class="variant-options">${vs.map(x=>`<button class="variant-option ${x.id===v.id?'active':''}" onclick="selectVariant('${esc(x.id)}')">${esc(x.name)}</button>`).join('')}</div>`:''}<p class="detail-description">${esc(p.description||'Informasi produk akan diperbarui oleh admin.')}</p><div class="detail-actions"><button class="add-detail" ${stock<=0?'disabled':''} onclick="addSelectedToCart()">Tambah ke keranjang</button><button class="whatsapp-order" ${stock<=0?'disabled':''} onclick="orderSelectedFromDetail()">Order via WhatsApp ↗</button></div><p class="note" style="margin-top:13px">Pilih varian untuk melihat foto dan harga yang sesuai. Biaya jasa jastip dan ongkir dikonfirmasi admin saat checkout.</p></div></div>`}
+function gallerySlides(product) {
+  const variants = variantsOf(product);
+  const common = productImages(product);
+  return (variants.length ? variants : [defaultVariant(product)]).flatMap(variant => {
+    const own = variant.images.filter(image => image && image.url);
+    const gallery = own.length ? own : common;
+    return (gallery.length ? gallery : [{url:""}]).map((image, photo) => ({
+      url: image.url, variant, photo,
+      label: [product.name, variants.length ? variant.name : "", "foto " + (photo + 1)].filter(Boolean).join(" · ")
+    }));
+  });
+}
+
+function renderProductPage() {
+  const product = products.find(p => p.id === activeProductId);
+  if (!product) {
+    $("productPage").innerHTML = '<div class="cart-empty"><h2>Produk tidak ditemukan</h2><button class="primary" onclick="navigate(\'/\')">Kembali ke katalog</button></div>';
+    return;
+  }
+  const variants = variantsOf(product);
+  const slides = gallerySlides(product);
+  const current = variantById(product, activeProductVariantId) || defaultVariant(product);
+  let selected = slides.findIndex(slide => slide.variant.id === current.id && slide.photo === activeProductImageIndex);
+  if (selected < 0) selected = slides.findIndex(slide => slide.variant.id === current.id);
+  if (selected < 0) selected = 0;
+  const multiple = slides.length > 1;
+  const page = $("productPage");
+  page.innerHTML = `
+    <div class="crumbs"><button onclick="navigate('/')">Beranda</button><span>›</span>
+      <button onclick="navigate('/')">${esc(product.category || "Produk")}</button><span>›</span><span>${esc(product.name)}</span></div>
+    <div class="detail-layout">
+      <section class="detail-gallery" aria-label="Galeri foto produk">
+        <div class="gallery-frame">
+          <div id="galleryTrack" class="detail-main-image gallery-track" ${multiple ? 'tabindex="0" aria-label="Galeri produk. Gunakan tombol panah untuk berpindah foto."' : ''}>
+            ${slides.map((slide,i) => `<div class="gallery-slide">
+              <span class="gallery-placeholder">${slide.url ? "Foto tidak dapat dimuat" : "Foto belum tersedia"}</span>
+              ${slide.url ? `<img src="${esc(slide.url)}" alt="${esc(slide.label)}" draggable="false" loading="${i === selected ? 'eager' : 'lazy'}" onerror="this.hidden=true">` : ''}
+            </div>`).join("")}
+          </div>
+          ${multiple ? '<button type="button" class="gallery-arrow prev" aria-label="Foto sebelumnya">‹</button><button type="button" class="gallery-arrow next" aria-label="Foto berikutnya">›</button>' : ''}
+        </div>
+        ${multiple ? `<div class="gallery-caption"><span id="galleryCaption" aria-live="polite"></span>
+            <span>Geser untuk melihat ${variants.length > 1 ? 'foto dan varian' : 'foto lainnya'}</span></div>
+          <div class="thumb-strip" aria-label="Pilih foto">
+            ${slides.map((slide,i) => `<button type="button" class="thumb" data-slide="${i}" aria-label="${esc(slide.label)}">
+              ${slide.url ? `<img loading="lazy" src="${esc(slide.url)}" alt="" onerror="this.hidden=true">` : i+1}
+            </button>`).join("")}
+          </div>` : ''}
+      </section>
+      <div class="detail-info"><div class="category">${esc(product.category || "Produk")}</div>
+        <h1>${esc(product.name)}</h1><div class="detail-price"></div><div class="detail-old" hidden></div>
+        <div class="detail-meta"><span class="detail-stock"></span>${variants.length ? `<span>${variants.length} pilihan varian</span>` : ''}</div>
+        ${variants.length ? `<div class="variant-title">Pilih varian</div><div class="variant-options">
+          ${variants.map(v => `<button type="button" class="variant-option" data-variant="${esc(v.id)}">${esc(v.name)}</button>`).join("")}
+          </div>` : ''}
+        <p class="detail-description">${esc(product.description || "Informasi produk akan diperbarui oleh admin.")}</p>
+        <div class="detail-actions"><button class="add-detail" onclick="addSelectedToCart()">Tambah ke keranjang</button>
+          <button class="whatsapp-order" onclick="orderSelectedFromDetail()">Order via WhatsApp ↗</button></div>
+        <p class="note" style="margin-top:13px">${catalogState === "demo" ? "Ini produk contoh. Pemesanan aktif setelah toko terhubung." : "Biaya jasa jastip dan ongkir dikonfirmasi admin melalui WhatsApp."}</p>
+      </div>
+    </div>`;
+
+  const track = $("galleryTrack");
+  const thumbs = [...page.querySelectorAll("[data-slide]")];
+  const choices = [...page.querySelectorAll("[data-variant]")];
+  const previous = page.querySelector(".gallery-arrow.prev");
+  const next = page.querySelector(".gallery-arrow.next");
+  const oldPrice = page.querySelector(".detail-old");
+  function display(index) {
+    selected = index;
+    const {variant, photo} = slides[index];
+    activeProductVariantId = variant.id;
+    activeProductImageIndex = photo;
+    page.querySelector(".detail-price").textContent = money(variant.price);
+    oldPrice.hidden = !(product.originalPrice > variant.price);
+    oldPrice.textContent = oldPrice.hidden ? "" : money(product.originalPrice);
+    page.querySelector(".detail-stock").textContent = variant.stock > 0 ? "● Stok " + variant.stock : "● Stok habis";
+    page.querySelectorAll(".detail-actions button").forEach(button => {button.disabled = variant.stock <= 0 || catalogState !== "live";});
+    choices.forEach(button => {
+      const active = button.dataset.variant === variant.id;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (!multiple) return;
+    $("galleryCaption").textContent = [variants.length ? variant.name : "", "Foto " + (index + 1) + " / " + slides.length].filter(Boolean).join(" · ");
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    thumbs.forEach((button,i) => {
+      button.classList.toggle("active", i === index);
+      button.setAttribute("aria-pressed", String(i === index));
+    });
+    const thumb = thumbs[index], strip = thumb.parentElement;
+    const left = thumb.offsetLeft, right = left + thumb.offsetWidth;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
+  }
+  function go(index) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    track.scrollLeft = track.clientWidth * target;
+    display(target);
+  }
+  go(selected);
+  choices.forEach(button => {button.onclick = () => go(slides.findIndex(slide => slide.variant.id === button.dataset.variant));});
+  if (!multiple) return;
+  thumbs.forEach((button,i) => {button.onclick = () => go(i);});
+  previous.onclick = () => go(selected - 1);
+  next.onclick = () => go(selected + 1);
+  track.onkeydown = event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    go(selected + (event.key === "ArrowRight" ? 1 : -1));
+  };
+  // Ponsel dan trackpad memakai scroll bawaan. Mouse biasa dapat menyeret foto.
+  let drag = null;
+  track.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
+    track.setPointerCapture(event.pointerId);
+    drag = {id:event.pointerId, x:event.clientX, left:track.scrollLeft, index:selected};
+    track.classList.add("dragging");
+  });
+  track.addEventListener("pointermove", event => {
+    if (drag && event.pointerId === drag.id) track.scrollLeft = drag.left + drag.x - event.clientX;
+  });
+  function finishDrag(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const start = drag;
+    drag = null;
+    const distance = start.left - track.scrollLeft;
+    let target = Math.round(track.scrollLeft / (track.clientWidth || 1));
+    if (target === start.index && Math.abs(distance) >= Math.min(48, track.clientWidth / 5)) {
+      target -= Math.sign(distance);
+    }
+    track.classList.remove("dragging");
+    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+    go(event.type === "pointercancel" ? start.index : target);
+  }
+  track.addEventListener("pointerup", finishDrag);
+  track.addEventListener("pointercancel", finishDrag);
+  track.addEventListener("lostpointercapture", finishDrag);
+  track.addEventListener("scroll", () => {
+    if (!track.isConnected || !track.clientWidth || page.hidden) return;
+    const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    if (index !== selected) display(index);
+  }, {passive:true});
+}
 function addSelectedToCart(){let p=products.find(x=>x.id===activeProductId);if(!p)return;addToCart(p.id,activeProductVariantId);}
-function orderSelectedFromDetail(){let p=products.find(x=>x.id===activeProductId);if(!p)return;addToCart(p.id,activeProductVariantId);navigate('/cart')}
-function cartEntries(){return cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return null;let v=variantById(p,x.variantId||"default");return {...x,p,v,price:Number(v.price)||Number(p.price)||0,image:(v.images?.[0]?.url)||imageForCard(p)}}).filter(Boolean)}
+function orderSelectedFromDetail(){let p=products.find(x=>x.id===activeProductId);if(!p)return;if(addToCart(p.id,activeProductVariantId))navigate('/cart')}
+function cartEntries(){return cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return null;let v=variantById(p,x.variantId||"default");if(!v)return null;return {...x,p,v,price:v.price,image:(v.images?.[0]?.url)||imageForCard(p)}}).filter(Boolean)}
 function openCart(){navigate('/cart')}
-function renderCartPage(){let items=cartEntries(),total=items.reduce((s,x)=>s+x.price*x.qty,0);if(!items.length){$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-empty"><div class="empty-icon">🛍️</div><h2>Keranjang kamu masih kosong</h2><p>Temukan produk yang kamu suka dan tambahkan ke keranjang.</p><button class="primary" onclick="navigate('/')">Jelajahi produk</button></div>`;return}$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1><p class="note">${items.length} jenis produk di keranjang</p></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-layout"><section class="cart-panel"><h3>Produk pilihan</h3>${items.map(x=>`<div class="cart-line"><img src="${esc(x.image)}" alt="${esc(x.p.name)}"><div><strong>${esc(x.p.name)}</strong><small>Varian: ${esc(x.v.name||'Standard')}</small><small>${money(x.price)} per item</small><div class="line-price">${money(x.price*x.qty)}</div></div><div class="cart-line-actions"><div class="qty"><button onclick="changeQty('${esc(x.id)}','${esc(x.variantId||'default')}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${esc(x.id)}','${esc(x.variantId||'default')}',1)" ${x.v.stock<=0||x.qty>=x.v.stock?'disabled':''}>＋</button></div><button class="remove-line" onclick="removeCartLine('${esc(x.id)}','${esc(x.variantId||'default')}')">Hapus</button></div></div>`).join('')}<div class="cart-summary"><span>Subtotal produk</span><span>${money(total)}</span></div><p class="checkout-note">Harga di atas merupakan subtotal produk. Biaya jasa jastip, ongkir, dan ketersediaan akhir akan dikonfirmasi admin melalui WhatsApp.</p></section><section class="checkout-panel"><h3>Checkout</h3><p class="note">Lengkapi informasi berikut sebelum melanjutkan ke WhatsApp.</p><form id="checkoutForm"><div class="field"><label>Nama lengkap *</label><input id="customerName" required placeholder="Nama penerima"></div><div class="field"><label>Nomor WhatsApp *</label><input id="customerPhone" type="tel" required placeholder="08xxxxxxxxxx"></div><div class="field"><label>Alamat pengiriman (opsional)</label><textarea id="customerAddress" placeholder="Alamat lengkap jika menggunakan pengiriman"></textarea></div><div class="field"><label>Catatan pesanan (opsional)</label><textarea id="customerNote" placeholder="Catatan ukuran, warna, atau permintaan khusus"></textarea></div><div class="cart-summary"><span>Total produk</span><span>${money(total)}</span></div><button class="primary" type="submit">Lanjutkan order via WhatsApp ↗</button></form><p class="checkout-note">Dengan melanjutkan, ringkasan keranjang dan data checkout akan disiapkan sebagai pesan WhatsApp ke admin TITIPIN.</p></section></div>`;$("checkoutForm").onsubmit=checkout}
-function changeQty(id,variantId,n){let x=cart.find(y=>y.id===id&&String(y.variantId||"default")===String(variantId));if(!x)return;let p=products.find(y=>y.id===id),v=p?variantById(p,variantId):null,next=x.qty+n;if(n>0&&v&&(!v.stock||next>v.stock)){toast(v.stock?"Jumlah sudah mencapai stok varian.":"Varian ini sedang habis.");return}x.qty=next;if(x.qty<=0)cart=cart.filter(y=>y!==x);saveLocal();renderCartPage()}
-function removeCartLine(id,variantId){cart=cart.filter(x=>!(x.id===id&&String(x.variantId||"default")===String(variantId)));saveLocal();renderCartPage()}
-function wa(message){let n=CONFIG.WHATSAPP_NUMBER.replace(/\D/g,"");if(!n||n==="6281234567890"){toast("Ganti WHATSAPP_NUMBER di index.html dengan nomor admin.");return false}window.open(`https://wa.me/${n}?text=${encodeURIComponent(message)}`,"_blank","noopener");return true}
-function checkout(e){if(e)e.preventDefault();let items=cartEntries();if(!items.length)return;let name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim(),note=$("customerNote").value.trim();if(!name||!phone){toast("Nama dan nomor WhatsApp wajib diisi.");return}let total=items.reduce((s,x)=>s+x.price*x.qty,0),lines=items.map(x=>`• ${x.p.name} (${x.v.name||'Standard'}) — ${x.qty} × ${money(x.price)} = ${money(x.price*x.qty)}`).join("\n");let msg=`Halo ${CONFIG.STORE_NAME}, saya ingin melakukan pemesanan jastip.\n\nNama: ${name}\nNomor WhatsApp: ${phone}\nAlamat pengiriman: ${address||'-'}\n\nDetail pesanan:\n${lines}\n\nSubtotal produk: ${money(total)}\nCatatan: ${note||'-'}\n\nMohon konfirmasi ketersediaan, biaya jastip, ongkir, dan total pembayaran. Terima kasih.`;if(wa(msg)){orderHistory.unshift({date:new Date().toISOString(),items:items.map(x=>({name:x.p.name,variant:x.v.name,qty:x.qty,price:x.price})),total,customer:name});cart=[];saveLocal();navigate('/cart');toast("Pesanan disiapkan. Silakan kirim pesan WhatsApp ke admin.")}}
-function orders(){let b=$("ordersBody");b.innerHTML=orderHistory.length?orderHistory.map(o=>`<div class="history"><strong>${new Date(o.date).toLocaleString("id-ID")}</strong>${o.items.map(i=>`${esc(i.name)}${i.variant?` — ${esc(i.variant)}`:''} × ${i.qty}`).join("<br>")}<br><b>${money(o.total)}</b></div>`).join(""):'<div class="empty"><strong>Belum ada aktivitas pesanan</strong>Riwayat pesanan yang diteruskan ke WhatsApp tersimpan di perangkat ini.</div>';openModal("ordersModal")}
-function renderRoute(){let path=decodeURIComponent((location.hash||"#/").slice(1)||"/");if(!path.startsWith("/"))path="/"+path;$("homePage").hidden=true;$("productPage").hidden=true;$("cartPage").hidden=true;if(path==="/cart"){view="cart";$("cartPage").hidden=false;renderCartPage()}else if(path.startsWith("/product/")){let token=path.slice("/product/".length),id=token.includes("--")?token.slice(token.lastIndexOf("--")+2):token;activeProductId=products.some(p=>String(p.id)===id)?id:(products.find(p=>slugify(p.name)===token)?.id||"");let p=products.find(x=>x.id===activeProductId);if(p){if(!variantsOf(p).some(v=>v.id===activeProductVariantId))activeProductVariantId=defaultVariant(p).id;view="product";$("productPage").hidden=false;renderProductPage()}else{view="product";$("productPage").hidden=false;$("productPage").innerHTML='<div class="cart-empty"><h2>Produk tidak ditemukan</h2><p>Produk mungkin sudah dihapus atau link sudah tidak berlaku.</p><button class="primary" onclick="navigate(\'/\')">Kembali ke katalog</button></div>'}}else{view=view==="favorites"?"favorites":"home";$("homePage").hidden=false;render()};window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||((view==='product'||view==='cart')&&b.dataset.view==='home')))}
-function openAdmin(){openModal("adminModal");loginScreen()}
-function loginScreen(msg=""){adminPassword="";let savedUrl=getApiUrl();$("adminBody").innerHTML=`<div style="max-width:470px;margin:4px auto 10px"><div style="font:800 20px Manrope;margin-bottom:7px">Welcome back, admin.</div><p class="note">Masuk untuk mengelola katalog, foto, dan varian produk.</p><div class="field" style="margin-top:18px"><label>GOOGLE APPS SCRIPT WEB APP URL</label><input id="apiUrlInput" type="url" value="${esc(savedUrl.startsWith("https://script.google.com/macros/s/")?savedUrl:"")}" placeholder="https://script.google.com/macros/s/.../exec"><small class="note">Tempel URL deployment Web App yang berakhiran <b>/exec</b>. URL disimpan di browser ini.</small></div><button class="secondary" style="width:100%;margin-bottom:15px" onclick="saveBackendUrl()">Save URL & test connection</button><div id="apiUrlMessage" class="note" style="margin-bottom:12px">${msg?esc(msg):(configured()?"URL backend tersimpan.":"Backend belum terhubung. Masukkan URL Apps Script terlebih dahulu.")}</div><div class="field"><label>ADMIN PASSWORD</label><input id="adminPass" type="password" placeholder="Masukkan password admin" autocomplete="current-password"></div><div id="loginMessage" class="note" style="color:#c34b4b;margin-bottom:9px"></div><button id="loginButton" class="primary" style="width:100%" onclick="login()">Login to dashboard</button></div>`}
-async function login(){if(!configured()){$("apiUrlMessage").textContent="Backend belum terhubung. Tempel URL Web App dan klik Save URL & test connection.";return}let p=$("adminPass").value;if(!p)return toast("Masukkan password admin.");let btn=$("loginButton"),msg=$("loginMessage");btn.disabled=true;btn.textContent="Checking login...";msg.textContent="Menghubungi Google Apps Script...";try{let r=await post({action:"adminLogin",password:p});if(!r.success)throw Error(r.message||"Password admin salah.");adminPassword=p;await getAdminProducts();adminTab="list";dashboard();toast("Login admin berhasil.")}catch(e){msg.textContent=e.message;btn.disabled=false;btn.textContent="Login to dashboard"}}
-async function getAdminProducts(){let r=await post({action:"adminList",password:adminPassword});if(!r.success)throw Error(r.message);adminProducts=r.products||[]}
-function dashboard(){$("adminBody").innerHTML=`<div class="tabs"><button class="tab ${adminTab==='list'?'active':''}" onclick="adminTab='list';dashboard()">Product list</button><button class="tab ${adminTab==='form'?'active':''}" onclick="adminTab='form';dashboard()">＋ Add product</button><button class="tab" onclick="loginScreen('You have logged out.')">Logout</button></div><div id="adminContent"></div>`;adminTab==="form"?productForm():adminList()}
-function adminList(){let c=$("adminContent");c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px"><div><b style="font:800 13px Manrope">Manage products</b><div class="note">${adminProducts.length} produk terdaftar</div></div><button class="secondary" onclick="refreshAdmin()">↻ Refresh</button></div><div class="admin-list">${adminProducts.length?adminProducts.map(p=>`<div class="admin-product"><img src="${esc(imageForCard(p))}" onerror="this.style.visibility='hidden'"><div><strong>${esc(p.name)} <span class="pill ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span></strong><small>${esc(p.category)} · Mulai ${money(priceForProduct(p))} · ${variantsOf(p).length} varian</small></div><div class="admin-actions"><button onclick="edit('${esc(p.id)}')">Edit</button><button class="delete" onclick="removeProduct('${esc(p.id)}')">Delete</button></div></div>`).join(''):'<p class="note">Belum ada produk. Pilih Add product untuk menambahkan katalog.</p>'}</div>`}
+function renderCartPage(){
+  if(catalogState !== "live") {
+    $("cartPage").innerHTML='<div class="cart-empty"><h2>Keranjang menunggu katalog toko</h2><p>Isi keranjang tersimpan hingga katalog terhubung.</p><button class="secondary" onclick="load()">Muat ulang katalog</button></div>';
+    return;
+  }
+  let items=cartEntries(),total=items.reduce((s,x)=>s+x.price*x.qty,0);if(!items.length){$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-empty"><div class="empty-icon">🛍️</div><h2>Keranjang kamu masih kosong</h2><p role="status">${esc(cartNotice)}</p><p>Temukan produk yang kamu suka dan tambahkan ke keranjang.</p><button class="primary" onclick="navigate('/')">Jelajahi produk</button></div>`;return}$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1><p class="note">${items.length} jenis produk di keranjang</p></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-layout"><section class="cart-panel"><h3>Produk pilihan</h3><p role="status" class="note">${esc(cartNotice)}</p>${items.map(x=>`<div class="cart-line"><img src="${esc(x.image)}" alt="${esc(x.p.name)}"><div><strong>${esc(x.p.name)}</strong><small>Varian: ${esc(x.v.name||'Standard')}</small><small>${money(x.price)} per item</small><div class="line-price">${money(x.price*x.qty)}</div></div><div class="cart-line-actions"><div class="qty"><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},1)" ${x.v.stock<=0||x.qty>=x.v.stock?'disabled':''}>＋</button></div><button class="remove-line" onclick="removeCartLine(${actionArg(x.id)},${actionArg(x.variantId||'default')})">Hapus</button></div></div>`).join('')}<div class="cart-summary"><span>Subtotal produk</span><span>${money(total)}</span></div><p class="checkout-note">Harga di atas merupakan subtotal produk. Biaya jasa jastip, ongkir, dan ketersediaan akhir akan dikonfirmasi admin melalui WhatsApp.</p></section><section class="checkout-panel"><h3>Checkout</h3><p class="note">Lengkapi informasi berikut sebelum melanjutkan ke WhatsApp.</p><form id="checkoutForm"><div class="field"><label for="customerName">Nama lengkap *</label><input id="customerName" maxlength="120" autocomplete="name" required placeholder="Nama penerima"></div><div class="field"><label for="customerPhone">Nomor WhatsApp *</label><input id="customerPhone" maxlength="24" autocomplete="tel" type="tel" required placeholder="08xxxxxxxxxx"></div><div class="field"><label for="customerAddress">Alamat pengiriman (opsional)</label><textarea id="customerAddress" maxlength="500" autocomplete="street-address" placeholder="Alamat lengkap jika menggunakan pengiriman"></textarea></div><div class="field"><label for="customerNote">Catatan pesanan (opsional)</label><textarea id="customerNote" maxlength="500" placeholder="Catatan ukuran, warna, atau permintaan khusus"></textarea></div><div class="cart-summary"><span>Total produk</span><span>${money(total)}</span></div><button class="primary" type="submit" ${checkoutBusy || !storePhone ? 'disabled' : ''}>${checkoutBusy ? 'Memeriksa katalog…' : 'Periksa pesanan'}</button><p class="note" role="status">${storePhone ? '' : 'Checkout menunggu admin mengatur nomor WhatsApp toko.'}</p><div id="waReview"></div></form><p class="checkout-note">Setelah harga dan stok diperiksa, buka WhatsApp lalu tekan Kirim. Keranjang tetap tersimpan.</p></section></div>`;const form=$("checkoutForm");
+  for(const id of ["customerName","customerPhone","customerAddress","customerNote"]) {
+    $(id).value=checkoutDraft[id] || "";
+  }
+  form.oninput=e=>{checkoutDraft[e.target.id]=e.target.value;clearReview()};
+  form.onsubmit=checkout}
+function changeQty(id,variantId,n){let x=cart.find(y=>y.id===id&&String(y.variantId||"default")===String(variantId));if(!x)return;let p=products.find(y=>y.id===id),v=p?variantById(p,variantId):null,next=x.qty+n;if(n>0&&v&&(!v.stock||next>v.stock)){toast(v.stock?"Jumlah sudah mencapai stok varian.":"Varian ini sedang habis.");return}clearReview();x.qty=next;if(x.qty<=0)cart=cart.filter(y=>y!==x);saveLocal();renderCartPage()}
+function removeCartLine(id,variantId){clearReview();cart=cart.filter(x=>!(x.id===id&&String(x.variantId||"default")===String(variantId)));saveLocal();renderCartPage()}
+function wa(message) {
+  if (!storePhone) { toast("Nomor WhatsApp toko belum tersedia."); return false; }
+  window.open("https://wa.me/"+storePhone+"?text="+encodeURIComponent(message), "_blank", "noopener");
+  return true;
+}
+function clearReview() {
+  reviewLink = null;
+  if ($("waReview")) $("waReview").replaceChildren();
+}
+function cartSnapshot() {
+  return JSON.stringify(cartEntries().map(x => [x.id, x.v.id, x.p.name, x.v.name, x.qty, x.price]));
+}
+async function checkout(event) {
+  event.preventDefault();
+  if (checkoutBusy || catalogState !== "live") return;
+  const form = event.currentTarget;
+  const name = $("customerName").value.trim(), phone = phoneNumber($("customerPhone").value);
+  if (!name || !phone) { toast("Isi nama dan nomor WhatsApp yang valid, misalnya 081234567890."); return; }
+  for (const input of form.querySelectorAll("input,textarea")) checkoutDraft[input.id] = input.value;
+  const originalDraft = JSON.stringify(checkoutDraft);
+  clearReview();
+  const before = cartSnapshot();
+  checkoutBusy = true;
+  const button = form.querySelector("button[type=submit]");
+  button.disabled = true;
+  button.textContent = "Memeriksa harga dan stok…";
+  try {
+    const data = await jsonp("catalog");
+    if (!data.success || !Array.isArray(data.products)) throw Error("Katalog belum bisa diperiksa. Coba lagi.");
+    if (!form.isConnected) return;
+    products = data.products;
+    storePhone = phoneNumber(data.whatsapp || CONFIG.WHATSAPP_NUMBER);
+    reconcileCart();
+    if (before !== cartSnapshot()) {
+      cartNotice = "Harga atau isi keranjang berubah. Periksa kembali sebelum melanjutkan. " + cartNotice;
+      checkoutBusy = false;
+      renderCartPage();
+      return;
+    }
+    if (originalDraft !== JSON.stringify(checkoutDraft)) { toast("Data berubah. Periksa pesanan sekali lagi."); return; }
+    if (!storePhone) { checkoutBusy=false;renderCartPage();return; }
+    const items = cartEntries();
+    if (!items.length) return;
+    const total = items.reduce((sum, x) => sum + x.price * x.qty, 0);
+    const lines = items.map(x => x.p.name+" ("+x.v.name+") × "+x.qty+" = "+money(x.price*x.qty));
+    const message = ["Halo "+CONFIG.STORE_NAME+", saya ingin memesan:", ...lines,
+      "Subtotal produk: "+money(total), "Nama: "+name, "WhatsApp: "+phone,
+      "Alamat: "+(checkoutDraft.customerAddress || "–"), "Catatan: "+(checkoutDraft.customerNote || "–"),
+      "Mohon konfirmasi ketersediaan, biaya jastip dan ongkir."].join("\n");
+    const link = document.createElement("a");
+    link.className="primary wa-link"; link.target="_blank"; link.rel="noopener";
+    link.href = "https://wa.me/"+storePhone+"?text="+encodeURIComponent(message);
+    link.textContent = "Buka WhatsApp dan kirim pesan ↗";
+    reviewLink = link;
+    link.onclick = () => {
+      if (reviewLink !== link) return false;
+      if (!link.dataset.recorded) {
+        orderHistory.unshift({date:new Date().toISOString(), items:items.map(x=>({name:x.p.name,variant:x.v.name,qty:x.qty,price:x.price})), total});
+        saveLocal(); link.dataset.recorded="1";
+      }
+    };
+    $("waReview").replaceChildren(link);
+    link.focus();
+  } catch(error) { toast(error.message); }
+  finally {
+    checkoutBusy=false;
+    const current=$("checkoutForm")?.querySelector("button[type=submit]");
+    if(current){current.disabled=!storePhone; current.textContent="Periksa pesanan";}
+  }
+}
+function orders(){let b=$("ordersBody");b.innerHTML=orderHistory.length?orderHistory.map(o=>`<div class="history"><small>Draf WhatsApp · konfirmasi melalui chat</small><br><strong>${new Date(o.date).toLocaleString("id-ID")}</strong>${o.items.map(i=>`${esc(i.name)}${i.variant?` — ${esc(i.variant)}`:''} × ${Number(i.qty)||0}`).join("<br>")}<br><b>${money(o.total)}</b></div>`).join(""):'<div class="empty"><strong>Belum ada aktivitas pesanan</strong>Ringkasan yang dibuka di WhatsApp akan muncul di perangkat ini.</div>';openModal("ordersModal")}
+function renderRoute(){let path;try{path=decodeURIComponent((location.hash||"#/").slice(1)||"/")}catch{path="/"}if(!path.startsWith("/"))path="/"+path;$("homePage").hidden=true;$("productPage").hidden=true;$("cartPage").hidden=true;if(path.startsWith("/product/")&&["loading","error"].includes(catalogState)){view="product";$("productPage").hidden=false;$("productPage").innerHTML='<div class="cart-empty"><h2>Katalog belum tersedia</h2><button class="secondary" onclick="load()">Muat ulang</button></div>'}else if(path==="/cart"){view="cart";$("cartPage").hidden=false;renderCartPage()}else if(path.startsWith("/product/")){let token=path.slice("/product/".length),id=token.includes("--")?token.slice(token.lastIndexOf("--")+2):token;const previousProductId=activeProductId;activeProductId=products.find(p=>token===slugify(p.name)+"--"+p.id)?.id||(products.some(p=>String(p.id)===id)?id:(products.find(p=>slugify(p.name)===token)?.id||""));let p=products.find(x=>x.id===activeProductId);if(p){if(previousProductId!==p.id||!variantById(p,activeProductVariantId)){activeProductVariantId=defaultVariant(p).id;activeProductImageIndex=0;}view="product";$("productPage").hidden=false;renderProductPage()}else{view="product";$("productPage").hidden=false;$("productPage").innerHTML='<div class="cart-empty"><h2>Produk tidak ditemukan</h2><p>Produk mungkin sudah dihapus atau link sudah tidak berlaku.</p><button class="primary" onclick="navigate(\'/\')">Kembali ke katalog</button></div>'}}else{view=view==="favorites"?"favorites":"home";$("homePage").hidden=false;render()};window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||((view==='product'||view==='cart')&&b.dataset.view==='home')))}
+function openAdmin(){openModal("adminModal");loginScreen();$(configured()?"adminPass":"apiUrlInput").focus()}
+function loginScreen(msg=""){adminSession++; adminPassword="";adminProducts=[];let savedUrl=getApiUrl();$("adminBody").innerHTML=`<div style="max-width:470px;margin:4px auto 10px"><div style="font:800 20px Manrope;margin-bottom:7px">Masuk ke TITIPIN</div><p class="note">Masuk untuk mengelola katalog, foto, dan varian produk.</p><div class="field" style="margin-top:18px"><label>GOOGLE APPS SCRIPT WEB APP URL</label><input aria-label="URL Web App" id="apiUrlInput" type="url" value="${esc(configured()?savedUrl:"")}" placeholder="https://script.google.com/macros/s/.../exec"><small class="note">Tempel URL deployment Web App yang berakhiran <b>/exec</b>. URL ini berlaku di browser ini. Agar pembeli langsung terhubung, isi CONFIG.API_URL pada index.html yang dipublikasikan.</small></div><button class="secondary" style="width:100%;margin-bottom:15px" id="testBackend" onclick="saveBackendUrl()">Simpan dan uji koneksi</button><div id="apiUrlMessage" class="note" style="margin-bottom:12px">${msg?esc(msg):(configured()?"URL backend tersimpan.":"Backend belum terhubung. Masukkan URL Apps Script terlebih dahulu.")}</div><div class="field"><label>ADMIN PASSWORD</label><input aria-label="Kata sandi admin" id="adminPass" onkeydown="if(event.key==='Enter'&&!document.getElementById('loginButton').disabled)login()" type="password" placeholder="Masukkan password admin" autocomplete="current-password"></div><div id="loginMessage" class="note" style="color:#c34b4b;margin-bottom:9px"></div><button id="loginButton" class="primary" style="width:100%" onclick="login()">Masuk ke dashboard</button></div>`}
+async function login(){if(!configured()){$("apiUrlMessage").textContent="Backend belum terhubung. Tempel URL Web App dan klik Simpan dan uji koneksi.";return}let p=$("adminPass").value;if(!p)return toast("Masukkan password admin.");let btn=$("loginButton"),msg=$("loginMessage");btn.disabled=true;btn.textContent="Checking login...";msg.textContent="Menghubungi Google Apps Script...";try{let r=await post({action:"adminList",password:p});if(!r.success)throw Error(r.message||"Password admin salah.");if(!btn.isConnected||!$("adminModal").classList.contains("open"))return;adminPassword=p;adminProducts=r.products||[];storePhone=phoneNumber(r.whatsapp||CONFIG.WHATSAPP_NUMBER);adminTab="list";dashboard();toast("Login admin berhasil.")}catch(e){msg.textContent=e.message;btn.disabled=false;btn.textContent="Masuk ke dashboard"}}
+async function getAdminProducts() {
+  const session=adminSession;
+  const result=await post({action:"adminList",password:adminPassword});
+  if(session!==adminSession)return false;
+  if(!result.success)throw Error(result.message);
+  adminProducts=result.products || [];
+  storePhone=phoneNumber(result.whatsapp || CONFIG.WHATSAPP_NUMBER);
+  return true;
+}
+function dashboard(){$("adminBody").innerHTML=`<div class="tabs"><button class="tab ${adminTab==='list'?'active':''}" onclick="adminTab='list';dashboard()">Daftar produk</button><button class="tab ${adminTab==='form'?'active':''}" onclick="adminTab='form';dashboard()">＋ Tambah produk</button><button class="tab ${adminTab==='settings'?'active':''}" onclick="adminTab='settings';dashboard()">Kontak toko</button><button class="tab" onclick="loginScreen('Anda telah keluar.')">Keluar</button></div><div id="adminContent"></div>`;adminTab==="form"?productForm():adminTab==="settings"?contactSettings():adminList()}
+function contactSettings() {
+  $("adminContent").innerHTML = `<form id="contactForm" class="field"><label for="storePhone">WhatsApp penerima pesanan</label><input type="tel" id="storePhone" required value="${esc(storePhone)}" placeholder="6281234567890"><small>Nomor ini berlaku untuk semua pembeli yang terhubung ke katalog toko.</small><button class="primary">Simpan kontak</button></form>`;
+  $("contactForm").onsubmit = async event => {
+    event.preventDefault();
+    const number = phoneNumber($("storePhone").value), button=event.currentTarget.querySelector("button");
+    if (!number) {toast("Periksa kembali nomor dan kode negara.");return;}
+    button.disabled=true;
+    try {
+      const result=await post({action:"saveContact", password:adminPassword, whatsapp:number});
+      if (!result.success) throw Error(result.message);
+      storePhone=number;
+      if(view==="cart") renderCartPage();
+      toast("Nomor WhatsApp toko tersimpan.");
+    } catch(error){toast(error.message);} finally{button.disabled=false;}
+  };
+}
+function adminList(){let c=$("adminContent");c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px"><div><b style="font:800 13px Manrope">Kelola produk</b><div class="note">${adminProducts.length} produk terdaftar</div></div><button class="secondary" onclick="refreshAdmin()">↻ Refresh</button></div><div class="admin-filters"><input aria-label="Cari produk admin" placeholder="Cari nama atau kategori" value="${esc(adminQuery)}" oninput="adminQuery=this.value;filterAdmin()"><select aria-label="Status produk" onchange="adminFilter=this.value;filterAdmin()"><option value="all">Semua status</option><option value="active" ${adminFilter==='active'?'selected':''}>Aktif</option><option value="off" ${adminFilter==='off'?'selected':''}>Nonaktif</option><option value="empty" ${adminFilter==='empty'?'selected':''}>Stok habis</option></select></div><p id="adminMatches" class="note" role="status"></p><div class="admin-list">${adminProducts.length?adminProducts.map(p=>`<div class="admin-product" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(imageForCard(p))}" onerror="this.style.visibility='hidden'"><div><strong>${esc(p.name)} <span class="pill ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span></strong><small>${esc(p.category)} · Mulai ${money(priceForProduct(p))} · Stok ${Number(p.stock)||0} · ${variantsOf(p).length} varian</small></div><div class="admin-actions"><button onclick="edit(${actionArg(p.id)})">Edit</button><button class="delete" onclick="removeProduct(${actionArg(p.id)})">Hapus</button></div></div>`).join(''):'<p class="note">Belum ada produk. Pilih Tambah produk untuk menambahkan katalog.</p>'}</div>`;filterAdmin()}
+function filterAdmin() {
+  const records = new Map(adminProducts.map(p => [p.id, p]));
+  let count=0;
+  document.querySelectorAll(".admin-product").forEach(row => {
+    const p=records.get(row.dataset.id);
+    const match=(p.name+" "+p.category).toLowerCase().includes(adminQuery.trim().toLowerCase());
+    const status=adminFilter==="all" || (adminFilter==="empty" ? p.stock<=0 : p.active===(adminFilter==="active"));
+    row.hidden=!(match&&status);
+    if (!row.hidden) count++;
+  });
+  $("adminMatches").textContent=count+" produk ditampilkan";
+}
 function newVariant(name="",price="",stock=0,images=[]){return {id:"v_"+Math.random().toString(36).slice(2,10),name,price,stock,images:images.map(x=>({...x}))}}
-function productForm(p={}){formImages=productImages(p).map(x=>({...x}));let oldVariants=variantsOf(p);formVariants=oldVariants.length?oldVariants.map(v=>({...v,images:(v.images?.length?v.images:formImages).map(x=>({...x}))})):p.id?[newVariant("Default",p.price,p.stock,formImages),newVariant("Varian 2",p.price,p.stock,formImages)]:[newVariant("Warna / ukuran 1", "",0,[]),newVariant("Warna / ukuran 2", "",0,[])];$("adminContent").innerHTML=`<div style="font:800 13px Manrope;margin-bottom:14px">${p.id?'Edit product':'Add new product'}</div><form id="productForm"><input type="hidden" name="id" value="${esc(p.id||'')}"><div class="form-grid"><div class="field"><label>Nama produk *</label><input name="name" required value="${esc(p.name||'')}" placeholder="Contoh: Basic Cotton T-Shirt"></div><div class="field"><label>Kategori *</label><input name="category" required value="${esc(p.category||'')}" placeholder="Fashion, Beauty, Shoes..."></div><div class="field"><label>Harga pembanding (opsional)</label><input name="originalPrice" type="number" min="0" value="${esc(p.originalPrice||'')}" placeholder="180000"></div><div class="field"><label>Label produk</label><input name="tag" value="${esc(p.tag||'')}" placeholder="Best seller / New / Limited"></div></div><div class="field"><label>Deskripsi produk</label><textarea name="description">${esc(p.description||'')}</textarea></div><div class="admin-section-title">Foto produk umum (opsional)</div><div class="upload-box"><input id="productImageFiles" type="file" accept="image/*" multiple><div class="upload-hint">Pilih beberapa foto sekaligus. Foto akan diunggah ke folder Google Drive TITIPIN saat produk disimpan.</div><div id="productImagePreviews" class="upload-grid"></div></div><div class="admin-section-title">Varian produk <span class="note">(minimal 2 varian, masing-masing memiliki harga, stok, dan foto)</span></div><div id="variantEditor" class="variant-admin-list"></div><button type="button" class="secondary" onclick="addVariantDraft()">＋ Tambah varian</button><div class="field" style="margin-top:18px"><label><input type="checkbox" name="active" ${p.active===false?'':'checked'} style="width:auto;vertical-align:middle;margin-right:6px"> Tampilkan produk di katalog user</label></div><div class="upload-progress" id="uploadProgress"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="primary" type="submit">${p.id?'Save changes':'Save product'}</button><button class="secondary" type="button" onclick="adminTab='list';dashboard()">Cancel</button></div></form>`;renderProductImagePreviews();renderVariantEditor();$("productImageFiles").onchange=e=>handleImageFiles(e.target.files,"product");$("productForm").onsubmit=saveProduct}
+function productForm(p={}){formImages=(p.variants?.length && Array.isArray(p.images)?p.images:productImages(p)).map(x=>({...x}));formVariants=variantsOf(p).map(v=>({...v,images:v.images.map(im=>({...im}))}));$("adminContent").innerHTML=`<div style="font:800 13px Manrope;margin-bottom:14px">${p.id?'Edit produk':'Tambah produk'}</div><form id="productForm" data-revision="${esc(p.revision || p.updatedAt || '')}" data-existing="${p.id?'1':'0'}"><input type="hidden" name="id" value="${esc(p.id||uniqueId())}"><div class="form-grid"><div class="field"><label>Nama produk *</label><input name="name" required value="${esc(p.name||'')}" placeholder="Contoh: Basic Cotton T-Shirt"></div><div class="field"><label>Kategori *</label><input name="category" required value="${esc(p.category||'')}" placeholder="Fashion, Beauty, Shoes..."></div><div class="field"><label>Harga pembanding (opsional)</label><input name="originalPrice" type="number" min="0" value="${esc(p.originalPrice||'')}" placeholder="180000"></div><div class="field"><label>Label produk</label><input name="tag" value="${esc(p.tag||'')}" placeholder="Best seller / New / Limited"></div></div><div class="field"><label>Deskripsi produk</label><textarea name="description">${esc(p.description||'')}</textarea></div><div class="admin-section-title">Foto produk <span class="note">(wajib untuk produk tanpa varian)</span></div><div class="upload-box"><input id="productImageFiles" type="file" accept="image/*" multiple><div class="upload-hint">Pilih beberapa foto sekaligus. Foto akan diunggah ke folder Google Drive TITIPIN saat produk disimpan.</div><div id="productImagePreviews" class="upload-grid"></div></div><div id="simpleFields" class="form-grid"><div class="field"><label for="basePrice">Harga produk (Rp)</label><input id="basePrice" name="price" type="number" min="0" value="${esc(p.price??'')}"></div><div class="field"><label for="baseStock">Stok produk</label><input id="baseStock" name="stock" type="number" min="0" step="1" value="${esc(p.stock??0)}"></div></div><div class="admin-section-title">Varian produk <span class="note">(opsional, untuk pilihan ukuran atau warna)</span></div><div id="variantEditor" class="variant-admin-list"></div><button type="button" class="secondary" onclick="addVariantDraft()">＋ Tambah varian</button><div class="field" style="margin-top:18px"><label><input type="checkbox" name="active" ${p.active===false?'':'checked'} style="width:auto;vertical-align:middle;margin-right:6px"> Tampilkan produk di katalog user</label></div><div class="upload-progress" id="uploadProgress"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="primary" type="submit">${p.id?'Simpan perubahan':'Simpan produk'}</button><button class="secondary" type="button" onclick="adminTab='list';dashboard()">Batal</button></div></form>`;renderProductImagePreviews();renderVariantEditor();$("productImageFiles").onchange=e=>handleImageFiles(e.target.files,"product");$("productForm").onsubmit=saveProduct}
 function renderProductImagePreviews(){let box=$("productImagePreviews");if(!box)return;box.innerHTML=formImages.map((im,i)=>`<div class="upload-thumb"><img src="${esc(im.preview||im.url)}" alt="Foto produk"><button type="button" onclick="removeDraftImage('product',${i})">×</button></div>`).join("")}
-function renderVariantEditor(){let box=$("variantEditor");if(!box)return;box.innerHTML=formVariants.map((v,i)=>`<div class="variant-admin-card"><div class="variant-admin-head"><strong>VARIAN ${i+1}</strong><button type="button" onclick="removeVariantDraft(${i})" ${formVariants.length<=2?'disabled title="Minimal dua varian"':''}>Hapus varian</button></div><div class="variant-fields"><div class="field"><label>Nama varian *</label><input data-vindex="${i}" data-vfield="name" value="${esc(v.name)}" placeholder="Black / Size M" required></div><div class="field"><label>Harga (Rp) *</label><input data-vindex="${i}" data-vfield="price" type="number" min="0" value="${esc(v.price)}" required placeholder="150000"></div><div class="field"><label>Stok *</label><input data-vindex="${i}" data-vfield="stock" type="number" min="0" value="${esc(v.stock)}" required></div></div><div class="upload-caption">Foto khusus varian ini *</div><div class="upload-box"><input type="file" accept="image/*" multiple data-vupload="${i}"><div class="upload-hint">Saat varian dipilih di halaman produk, foto ini akan otomatis ditampilkan.</div><div class="upload-grid">${(v.images||[]).map((im,j)=>`<div class="upload-thumb"><img src="${esc(im.preview||im.url)}" alt="Foto varian"><button type="button" onclick="removeDraftImage('variant',${i},${j})">×</button></div>`).join('')}</div></div></div>`).join('');box.querySelectorAll('[data-vindex]').forEach(el=>el.addEventListener('input',()=>{let i=Number(el.dataset.vindex),field=el.dataset.vfield;formVariants[i][field]=field==='price'||field==='stock'?Number(el.value):el.value}));box.querySelectorAll('[data-vupload]').forEach(el=>el.addEventListener('change',e=>handleImageFiles(e.target.files,'variant',Number(el.dataset.vupload))))}
+function renderVariantEditor(){let box=$("variantEditor");if(!box)return;const simple=formVariants.length===0;$("simpleFields").hidden=!simple;for(const el of $("simpleFields").querySelectorAll("input")){el.required=simple;el.disabled=!simple}box.innerHTML=formVariants.map((v,i)=>`<div class="variant-admin-card"><div class="variant-admin-head"><strong>VARIAN ${i+1}</strong><button type="button" onclick="removeVariantDraft(${i})">Hapus varian</button></div><div class="variant-fields"><div class="field"><label>Nama varian *</label><input data-vindex="${i}" data-vfield="name" value="${esc(v.name)}" placeholder="Black / Size M" required></div><div class="field"><label>Harga (Rp) *</label><input data-vindex="${i}" data-vfield="price" type="number" min="0" value="${esc(v.price)}" required placeholder="150000"></div><div class="field"><label>Stok *</label><input data-vindex="${i}" data-vfield="stock" type="number" min="0" value="${esc(v.stock)}" required></div></div><div class="upload-caption">Foto khusus varian ini *</div><div class="upload-box"><input type="file" accept="image/*" multiple data-vupload="${i}"><div class="upload-hint">Saat varian dipilih di halaman produk, foto ini akan otomatis ditampilkan.</div><div class="upload-grid">${(v.images||[]).map((im,j)=>`<div class="upload-thumb"><img src="${esc(im.preview||im.url)}" alt="Foto varian"><button type="button" onclick="removeDraftImage('variant',${i},${j})">×</button></div>`).join('')}</div></div></div>`).join('');box.querySelectorAll('[data-vindex]').forEach(el=>el.addEventListener('input',()=>{let i=Number(el.dataset.vindex),field=el.dataset.vfield;formVariants[i][field]=el.value}));box.querySelectorAll('[data-vupload]').forEach(el=>el.addEventListener('change',e=>handleImageFiles(e.target.files,'variant',Number(el.dataset.vupload))))}
 function addVariantDraft(){formVariants.push(newVariant(`Varian ${formVariants.length+1}`,"",0,[]));renderVariantEditor()}
-function removeVariantDraft(i){if(formVariants.length<=2)return;formVariants.splice(i,1);renderVariantEditor()}
+function removeVariantDraft(i){formVariants.splice(i,1);renderVariantEditor()}
 function removeDraftImage(type,i,j){if(type==='product')formImages.splice(i,1);else formVariants[i].images.splice(j,1);if(type==='product')renderProductImagePreviews();else renderVariantEditor()}
-async function handleImageFiles(fileList,type,index){let files=[...fileList||[]].filter(f=>f.type.startsWith('image/'));if(!files.length)return;let target=type==='product'?formImages:formVariants[index].images;if(target.length+files.length>12){toast('Maksimal 12 foto untuk satu galeri.');return}try{for(const file of files){if(file.size>12*1024*1024){toast(`${file.name} terlalu besar (maksimal 12 MB sebelum kompresi).`);continue}let compressed=await compressImage(file);target.push(compressed)}if(type==='product')renderProductImagePreviews();else renderVariantEditor()}catch(err){toast('Gagal membaca foto: '+err.message)}}
+async function handleImageFiles(fileList,type,index){let files=[...fileList||[]].filter(f=>f.type.startsWith('image/'));if(!files.length)return;let target=type==='product'?formImages:formVariants[index].images;if(target.length+files.length>12){toast('Maksimal 12 foto untuk satu galeri.');return}processingImages++;try{for(const file of files){if(file.size>12*1024*1024){toast(`${file.name} terlalu besar (maksimal 12 MB sebelum kompresi).`);continue}let compressed=await compressImage(file);target.push(compressed)}if(type==='product')renderProductImagePreviews();else renderVariantEditor()}catch(err){toast('Gagal membaca foto: '+err.message)}finally{processingImages--}}
 function compressImage(file){return new Promise((resolve,reject)=>{let url=URL.createObjectURL(file),img=new Image();img.onload=()=>{try{let max=1600,canvas=document.createElement('canvas'),dataUrl='';for(let attempt=0;attempt<3;attempt++){let scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);for(let quality of [.82,.72,.62,.52]){dataUrl=canvas.toDataURL('image/jpeg',quality);if(dataUrl.split(',')[1].length*.75<=1.85*1024*1024)break}if(dataUrl.split(',')[1].length*.75<=1.85*1024*1024)break;max=1200}URL.revokeObjectURL(url);if(dataUrl.split(',')[1].length*.75>2*1024*1024)throw Error('Foto masih terlalu besar setelah kompresi.');resolve({pending:true,name:file.name.replace(/\.[^.]+$/,"")+'.jpg',mimeType:'image/jpeg',data:dataUrl.split(',')[1],preview:dataUrl})}catch(e){URL.revokeObjectURL(url);reject(e)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Format gambar tidak dapat dibaca.'))};img.src=url})}
-function replaceUploadedImages(list,uploaded){let index=0;return list.map(im=>im.pending?uploaded[index++]:im).filter(Boolean).map(im=>({url:im.url,fileId:im.fileId||'',name:im.name||''}))}
-async function saveProduct(e){e.preventDefault();let f=e.currentTarget,d=Object.fromEntries(new FormData(f).entries());d.active=f.elements.active.checked;d.originalPrice=Number(d.originalPrice)||0;let btn=f.querySelector('[type=submit]');if(formVariants.length<2){toast('Setiap produk harus memiliki minimal dua varian.');return}for(let i=0;i<formVariants.length;i++){let v=formVariants[i];if(!String(v.name||'').trim()||!Number.isFinite(Number(v.price))||Number(v.price)<0||!Number.isFinite(Number(v.stock))||Number(v.stock)<0){toast(`Lengkapi nama, harga, dan stok pada varian ${i+1}.`);return}if(!v.images?.length){toast(`Tambahkan minimal satu foto untuk varian ${v.name}.`);return}}btn.disabled=true;btn.textContent='Uploading & saving...';let progress=$('uploadProgress');try{let allPending=[...formImages.filter(x=>x.pending),...formVariants.flatMap(v=>v.images.filter(x=>x.pending))],uploaded=[];if(allPending.length>24)throw Error('Maksimal 24 foto dalam satu proses simpan produk.');if(allPending.length){const batchSize=4;for(let start=0;start<allPending.length;start+=batchSize){const batch=allPending.slice(start,start+batchSize);progress.textContent=`Mengunggah foto ${Math.min(start+batch.length,allPending.length)} dari ${allPending.length} ke Google Drive...`;let r=await post({action:'uploadImages',password:adminPassword,files:batch.map(x=>({name:x.name,mimeType:x.mimeType,data:x.data}))});if(!r.success)throw Error(r.message||'Upload foto gagal.');const uploadedBatch=r.files||[];if(uploadedBatch.length!==batch.length)throw Error('Jumlah foto yang berhasil diunggah tidak sesuai.');uploaded.push(...uploadedBatch)}}let cursor=0;function cleanImages(list){return list.map(im=>im.pending?uploaded[cursor++]:im).filter(Boolean).map(im=>({url:im.url,fileId:im.fileId||'',name:im.name||''}))}let images=cleanImages(formImages),variants=formVariants.map(v=>({...v,images:cleanImages(v.images),price:Number(v.price),stock:Number(v.stock)}));let allImages=[...images,...variants.flatMap(v=>v.images)],firstImage=allImages[0]?.url||'';d.imageUrl=firstImage;d.images=images;d.variants=variants;d.price=Math.min(...variants.map(v=>v.price));d.stock=variants.reduce((sum,v)=>sum+v.stock,0);progress.textContent='Menyimpan data produk...';let r=await post({action:'saveProduct',password:adminPassword,product:d});if(!r.success)throw Error(r.message);await getAdminProducts();products=adminProducts.filter(p=>p.active);renderCategories();render();adminTab='list';dashboard();toast('Produk dan varian berhasil disimpan.')}catch(err){toast(err.message);btn.disabled=false;btn.textContent=d.id?'Save changes':'Save product';if(progress)progress.textContent=''} }
+
+async function saveProduct(event) {
+  event.preventDefault();
+  if (savingProduct || processingImages) { toast("Tunggu hingga foto selesai diproses."); return; }
+  const form = event.currentTarget;
+  const product = Object.fromEntries(new FormData(form));
+  product.expectedRevision = form.dataset.existing === "1" ? form.dataset.revision : null;
+  product.active = form.elements.active.checked;
+  product.originalPrice = Number(product.originalPrice || 0);
+  if (!product.name.trim() || !product.category.trim()) { toast("Lengkapi nama dan kategori produk."); return; }
+  const galleries = [formImages, ...formVariants.map(v => v.images)];
+  const allImages = galleries.flat();
+  if (!allImages.length || formVariants.some(v => !v.images.length)) {
+    toast("Tambahkan foto untuk produk atau untuk setiap varian."); return;
+  }
+  if (allImages.length > 24) { toast("Maksimal 24 foto gabungan produk dan varian."); return; }
+  if (formVariants.some(v => !v.name.trim() || v.price === "" || !Number.isFinite(+v.price) || +v.price < 0 ||
+      v.stock === "" || !Number.isSafeInteger(+v.stock) || +v.stock < 0)) {
+    toast("Periksa nama, harga dan stok setiap varian."); return;
+  }
+  const progress = $("uploadProgress");
+  const button = form.querySelector("button[type=submit]");
+  savingProduct = true;
+  $("adminBody").inert = true;
+  button.disabled = true;
+  try {
+    const pending = allImages.filter(im => im.pending);
+    for (let start=0; start<pending.length; start+=4) {
+      const batch = pending.slice(start, start+4);
+      progress.textContent = "Mengunggah foto "+(start+1)+"–"+(start+batch.length)+" dari "+pending.length+"…";
+      const result = await post({action:"uploadImages", password:adminPassword,
+        files:batch.map(({name,mimeType,data}) => ({name,mimeType,data}))});
+      if (!result.success || result.files?.length !== batch.length) throw Error(result.message || "Unggah foto belum selesai.");
+      batch.forEach((image,i) => {
+        Object.assign(image,result.files[i]);
+        delete image.pending; delete image.data; delete image.preview;
+      });
+    }
+    function imageRecords(list) {
+      return list.map(im => ({url:im.url, fileId:im.fileId || "", name:im.name || ""}));
+    }
+    product.images = imageRecords(formImages);
+    product.variants = formVariants.map(v => ({...v, price:+v.price, stock:+v.stock, images:imageRecords(v.images)}));
+    product.imageUrl = allImages[0].url;
+    product.price = product.variants.length ? Math.min(...product.variants.map(v=>v.price)) : +product.price;
+    product.stock = product.variants.length ? product.variants.reduce((n,v)=>n+v.stock,0) : +product.stock;
+    progress.textContent = "Menyimpan produk…";
+    const result = await post({action:"saveProduct", password:adminPassword, product});
+    if (!result.success) throw Error(result.message);
+    const index = adminProducts.findIndex(p => p.id === result.product.id);
+    if (index < 0) adminProducts.push(result.product); else adminProducts[index] = result.product;
+    syncCatalog();
+    adminTab="list"; dashboard(); toast("Produk berhasil disimpan.");
+  } catch(error) { progress.textContent=error.message; toast(error.message); }
+  finally { savingProduct=false; $("adminBody").inert=false; button.disabled=false; }
+}
+function syncCatalog() {
+  products=adminProducts.filter(p=>p.active);
+  catalogState="live";
+  reconcileCart();
+  renderCategories();
+  renderRoute();
+}
 function edit(id){let p=adminProducts.find(x=>x.id===id);if(!p)return;adminTab='form';dashboard();productForm(p)}
-async function removeProduct(id){let p=adminProducts.find(x=>x.id===id);if(!p||!confirm(`Hapus produk "${p.name}"?`))return;try{let r=await post({action:'deleteProduct',password:adminPassword,id});if(!r.success)throw Error(r.message);await getAdminProducts();products=adminProducts.filter(p=>p.active);renderCategories();render();dashboard();toast('Produk dihapus.')}catch(e){toast(e.message)}}
-async function refreshAdmin(){try{await getAdminProducts();dashboard();toast('Data diperbarui.')}catch(e){toast(e.message)}}
-function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='favorites'){category='All products';renderCategories();render();navigate('/');setTimeout(()=>render(),0)}else if(v==='orders')orders();else if(v==='contact')wa(`Halo ${CONFIG.STORE_NAME}, saya ingin bertanya mengenai layanan jastip.`);else if(v==='admin')openAdmin();else{category='All products';renderCategories();navigate('/');if(v==='explore')setTimeout(scrollToCatalog,30)}}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('searchInput').addEventListener('input',render);$('sortSelect').addEventListener('change',render);$('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',renderRoute);updateCount();if(!location.hash)location.hash='/';load();
+async function removeProduct(id){let p=adminProducts.find(x=>x.id===id);if(!p||!confirm(`Hapus produk "${p.name}"?`))return;try{const session=adminSession;let r=await post({action:'deleteProduct',password:adminPassword,id,expectedRevision:p.revision||p.updatedAt||''});if(session!==adminSession)return;if(!r.success)throw Error(r.message);adminProducts=adminProducts.filter(x=>x.id!==id);syncCatalog();dashboard();toast('Produk dihapus.')}catch(e){toast(e.message)}}
+async function refreshAdmin(){try{if(!await getAdminProducts())return;syncCatalog();dashboard();toast('Data diperbarui.')}catch(e){toast(e.message)}}
+function setView(v){if(v==="orders"){orders();return}if(v==="contact"){wa("Halo "+CONFIG.STORE_NAME+", saya ingin bertanya mengenai layanan jastip.");return}if(v==="admin"){openAdmin();return}view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='favorites'){category='All products';renderCategories();render();navigate('/');setTimeout(()=>render(),0)}else if(v==='orders')orders();else if(v==='contact')wa(`Halo ${CONFIG.STORE_NAME}, saya ingin bertanya mengenai layanan jastip.`);else if(v==='admin')openAdmin();else{category='All products';renderCategories();navigate('/');if(v==='explore')setTimeout(scrollToCatalog,30)}}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('searchInput').addEventListener('input',()=>{if(view==='cart'||view==='product'){view='home';navigate('/')}render()});$('sortSelect').addEventListener('change',render);$('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',renderRoute);updateCount();document.addEventListener("keydown",e=>{if(e.key==="Escape"){const el=document.querySelector(".backdrop.open");if(el)closeModal(el.id)}});
+load();
 
 </script>
 </body></html>
