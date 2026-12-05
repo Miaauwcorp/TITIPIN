@@ -48,6 +48,22 @@
 .order-box ul{margin:0;padding-left:20px}.order-box small,.order-links small{color:#5c5c59}
 .order-box button{justify-self:start}.order-links{display:grid;gap:4px;margin:16px 0}.order-links small{margin-bottom:8px}
 .share-variant{margin-top:12px}#shareUrl{display:block;width:100%;margin-top:8px}
+
+#adminPage{width:100%;max-width:1050px;margin:0 auto;padding-bottom:42px}
+.admin-page-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:16px 0 20px}
+.admin-page-head h1{font:800 clamp(24px,4vw,36px) Manrope,sans-serif;color:#171717;margin:0}
+.admin-page-head a{color:#333;text-underline-offset:3px}
+#adminBody{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,30px)}
+#adminBody .tabs{display:flex;gap:8px;flex-wrap:wrap}
+#adminBody .tab{text-decoration:none;display:inline-flex;align-items:center}
+.admin-login{width:min(100%,430px);margin:8px auto 24px}
+.admin-login h2{font:800 22px Manrope,sans-serif;margin:8px 0 20px}
+.admin-login form,.admin-login details[open]{display:grid;gap:10px}
+.admin-login form label,.admin-login details label{font-weight:600;font-size:13px}
+.admin-login input{font:inherit;border:1px solid #ccc;border-radius:8px;padding:12px;width:100%;box-sizing:border-box}
+.admin-login details{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.admin-login summary{cursor:pointer;font-size:13px}.admin-login details[open] label{display:block;margin-top:12px}
+.delete-confirm{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -85,6 +101,10 @@
     <footer class="footer"><span>© <span id="year"></span> TITIPIN. Made for good finds.</span><span>Questions? Chat us on WhatsApp.</span></footer>
     </div>
     <section id="productPage" class="page-view" hidden></section>
+    <section id="adminPage" class="page-view" hidden>
+      <header class="admin-page-head"><h1>Dashboard admin</h1><a href="#/">Kembali ke katalog</a></header>
+      <div id="adminBody"></div>
+    </section>
     <section id="trackPage" class="page-view" hidden></section>
     <section id="cartPage" class="page-view" hidden></section>
   </main>
@@ -93,7 +113,6 @@
 <div class="status demo" id="backendStatus" role="status">Memuat katalog…</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modal-head"><h3>Your shopping bag</h3><button aria-label="Tutup" class="close" onclick="closeModal('cartModal')">×</button></div><div class="modal-body" id="cartBody"></div></div></div>
 <div class="backdrop" id="ordersModal" onclick="backdropClose(event,'ordersModal')"><div class="modal" role="dialog" aria-modal="true" aria-label="Riwayat WhatsApp"><div class="modal-head"><h3>Riwayat WhatsApp</h3><button aria-label="Tutup" class="close" onclick="closeModal('ordersModal')">×</button></div><div class="modal-body" id="ordersBody"></div></div></div>
-<div class="backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')"><div class="modal wide" role="dialog" aria-modal="true" aria-label="Dashboard admin"><div class="modal-head"><h3>Admin dashboard</h3><button aria-label="Tutup" class="close" onclick="closeModal('adminModal')">×</button></div><div class="modal-body" id="adminBody"></div></div></div>
 <script>
 // TITIPIN — frontend. Hash routing is used so product links work on GitHub Pages without a server rewrite.
 const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbxKMZkekCidDcB3TX-ug9Yp04cE7F3NBtdYT-L0OrJRws6yn7yzmwHPxJzXbqsbjBEG/exec",WHATSAPP_NUMBER:"62895602258987",STORE_NAME:"TITIPIN",STORE_LOCATION:"Yogyakarta, Indonesia"};
@@ -137,7 +156,7 @@ function phoneNumber(raw) {
 function actionArg(value) { return esc(JSON.stringify(String(value))); }
 function uniqueId() { return Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,"0")).join(""); }
 
-let products=[],category="All products",view="home",favorites=storedList("jastip_favorites"),cart=storedList("jastip_cart").filter(x => x && typeof x.id === "string" && Number.isSafeInteger(+x.qty) && +x.qty > 0).map(x => ({...x, qty: +x.qty})),orderHistory=storedList("jastip_orders").filter(x => x && Array.isArray(x.items)),adminPassword="",adminProducts=[],adminTab="list";
+let products=[],category="All products",view="home",favorites=storedList("jastip_favorites"),cart=storedList("jastip_cart").filter(x => x && typeof x.id === "string" && Number.isSafeInteger(+x.qty) && +x.qty > 0).map(x => ({...x, qty: +x.qty})),orderHistory=storedList("jastip_orders").filter(x => x && Array.isArray(x.items)),adminProducts=[];
 let activeProductId="",activeProductVariantId="",activeProductImageIndex=0,formImages=[],formVariants=[];
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -152,8 +171,6 @@ function openModal(id) {
   $(id).querySelector(".close")?.focus();
 }
 function closeModal(id) {
-  if (id==="adminModal" && savingProduct) {toast("Tunggu hingga penyimpanan selesai."); return;}
-  if (id==="adminModal") {adminSession++;adminPassword=""; adminProducts=[]; $("adminBody").replaceChildren();}
   $(id).classList.remove("open");
   document.body.style.overflow="";
   if(modalTrigger?.isConnected) modalTrigger.focus();
@@ -191,7 +208,7 @@ function saveLocal() {
 }
 function updateCount(){$("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||0),0)}
 function jsonp(action, url=getApiUrl()){return new Promise((resolve,reject)=>{if(!url)return reject(Error("URL Web App belum diatur."));let cb="jastip_"+uniqueId(),s=document.createElement("script"),timer=setTimeout(()=>finish(Error("Request timeout")),20000);function finish(err,data){clearTimeout(timer);delete window[cb];s.remove();err?reject(err):resolve(data)}window[cb]=d=>finish(null,d);s.onerror=()=>finish(Error("Tidak dapat mengakses Apps Script. Periksa deployment dan izin akses Anyone."));s.src=url+"?action="+encodeURIComponent(action)+"&callback="+cb+"&t="+Date.now();document.body.appendChild(s)})}
-function post(payload){return new Promise((resolve,reject)=>{if(!configured())return reject(Error("URL Web App belum diatur."));let frame=document.createElement("iframe"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+uniqueId();frame.name=requestId;frame.hidden=true;document.body.appendChild(frame);payload={...payload,requestId};form.method="POST";form.action=getApiUrl();form.target=requestId;form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();frame.remove();clearTimeout(timer)}function receive(e){if(!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(e.origin)||!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},90000);form.submit()})}
+function post(payload,endpoint=getApiUrl()){return new Promise((resolve,reject)=>{if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))return reject(Error("URL Web App belum diatur."));let frame=document.createElement("iframe"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+uniqueId();frame.name=requestId;frame.hidden=true;document.body.appendChild(frame);payload={...payload,requestId,replyOrigin:location.origin};form.method="POST";form.action=endpoint;form.target=requestId;form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();frame.remove();clearTimeout(timer)}function receive(e){if(!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(e.origin)||!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},90000);form.submit()})}
 async function saveBackendUrl() {
   const url=$("apiUrlInput").value.trim().replace(/\/+$/, "");
   const message=$("apiUrlMessage");
@@ -213,9 +230,8 @@ async function saveBackendUrl() {
     reconcileCart();
     $("backendStatus").className="status connected";
     $("backendStatus").textContent="● Terhubung";
-    renderCategories();renderRoute();
-    loginScreen("Backend berhasil terhubung. Silakan masukkan password admin.");
-    $("adminPass").focus();
+    renderCategories();
+    if(view==="admin")await enterAdminPage(true);
   } catch(error) { message.textContent=error.message; }
   finally { button.disabled=false; }
 }
@@ -634,7 +650,7 @@ function renderAdminOrders() {
     button.onclick=async()=>{
       button.disabled=true;
       try {
-        const r=await post({action:"updateOrderStatus",password:adminPassword,number:order.number,status:select.value,version:order.version});
+        const r=await adminCall({action:"updateOrderStatus",number:order.number,status:select.value,version:order.version});
         if(!r.success)throw Error(r.message);
         order=r.order;
         feedback.textContent="Tersimpan · "+orderTime(order.updatedAt);
@@ -647,7 +663,7 @@ function renderAdminOrders() {
     if(!append){list.replaceChildren();cursor=0;currentSearch=search.querySelector("input").value.trim();}
     message.textContent="Memuat pesanan…";more.disabled=true;
     try {
-      const r=await post({action:"adminOrders",password:adminPassword,number:currentSearch,before:append?cursor:0});
+      const r=await adminCall({action:"adminOrders",number:currentSearch,before:append?cursor:0});
       if(ticket!==serial || !list.isConnected)return;
       if(!r.success)throw Error(r.message);
       list.append(...r.orders.map(o=>card(o,r.states)));
@@ -665,23 +681,192 @@ function orders(){let b=$("ordersBody");b.innerHTML=orderHistory.length?orderHis
 function renderRoute(){const hash=(location.hash||"#/").slice(1);const split=hash.indexOf("?");
 const query=new URLSearchParams(split<0?"":hash.slice(split+1));
 let path;try{path=decodeURIComponent((split<0?hash:hash.slice(0,split))||"/")}catch{path="/"}if(!path.startsWith("/"))path="/"+path;$("homePage").hidden=true;$("productPage").hidden=true;$("cartPage").hidden=true;$("trackPage").hidden=true;
-if(path==="/track"){view="track";$("trackPage").hidden=false;renderTracking(query.get("order")||"")}
+const isAdmin=path==="/admin" || path.startsWith("/admin/");
+$("adminPage").hidden=!isAdmin;
+if(!isAdmin && adminRoute)leaveAdminPage();
+if(isAdmin){view="admin";enterAdminPage();}
+else if(path==="/track"){view="track";$("trackPage").hidden=false;renderTracking(query.get("order")||"")}
 else if(path.startsWith("/product/")&&["loading","error"].includes(catalogState)){view="product";$("productPage").hidden=false;$("productPage").innerHTML='<div class="cart-empty"><h2>Katalog belum tersedia</h2><button class="secondary" onclick="load()">Muat ulang</button></div>'}else if(path==="/cart"){view="cart";$("cartPage").hidden=false;renderCartPage()}else if(path.startsWith("/product/")){let token=path.slice("/product/".length),id=token.includes("--")?token.slice(token.lastIndexOf("--")+2):token;const previousProductId=activeProductId;activeProductId=products.find(p=>p.id===query.get("id"))?.id||products.find(p=>token===slugify(p.name)+"--"+p.id)?.id||(products.some(p=>String(p.id)===id)?id:(products.find(p=>slugify(p.name)===token)?.id||""));let p=products.find(x=>x.id===activeProductId);if(p){if(previousProductId!==p.id||!variantById(p,activeProductVariantId)){activeProductVariantId=defaultVariant(p).id;activeProductImageIndex=0;}const requested=query.get("variant");
 if(requested){const variant=variantsOf(p).find(v=>v.id===requested);activeProductVariantId=variant?.id||defaultVariant(p).id;activeProductImageIndex=0;if(!variant)toast("Varian pada tautan sudah tidak tersedia. Pilih varian lain.")}
 view="product";$("productPage").hidden=false;renderProductPage()}else{view="product";$("productPage").hidden=false;$("productPage").innerHTML='<div class="cart-empty"><h2>Produk tidak ditemukan</h2><p>Produk mungkin sudah dihapus atau link sudah tidak berlaku.</p><button class="primary" onclick="navigate(\'/\')">Kembali ke katalog</button></div>'}}else{view=view==="favorites"?"favorites":"home";$("homePage").hidden=false;render()};window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||((view==='product'||view==='cart')&&b.dataset.view==='home')))}
-function openAdmin(){openModal("adminModal");loginScreen();$(configured()?"adminPass":"apiUrlInput").focus()}
-function loginScreen(msg=""){adminSession++; adminPassword="";adminProducts=[];let savedUrl=getApiUrl();$("adminBody").innerHTML=`<div style="max-width:470px;margin:4px auto 10px"><div style="font:800 20px Manrope;margin-bottom:7px">Masuk ke TITIPIN</div><p class="note">Masuk untuk mengelola katalog, foto, dan varian produk.</p><div class="field" style="margin-top:18px"><label>GOOGLE APPS SCRIPT WEB APP URL</label><input aria-label="URL Web App" id="apiUrlInput" type="url" value="${esc(configured()?savedUrl:"")}" placeholder="https://script.google.com/macros/s/.../exec"><small class="note">Tempel URL deployment Web App yang berakhiran <b>/exec</b>. URL ini berlaku di browser ini. Agar pembeli langsung terhubung, isi CONFIG.API_URL pada index.html yang dipublikasikan.</small></div><button class="secondary" style="width:100%;margin-bottom:15px" id="testBackend" onclick="saveBackendUrl()">Simpan dan uji koneksi</button><div id="apiUrlMessage" class="note" style="margin-bottom:12px">${msg?esc(msg):(configured()?"URL backend tersimpan.":"Backend belum terhubung. Masukkan URL Apps Script terlebih dahulu.")}</div><div class="field"><label>ADMIN PASSWORD</label><input aria-label="Kata sandi admin" id="adminPass" onkeydown="if(event.key==='Enter'&&!document.getElementById('loginButton').disabled)login()" type="password" placeholder="Masukkan password admin" autocomplete="current-password"></div><div id="loginMessage" class="note" style="color:#c34b4b;margin-bottom:9px"></div><button id="loginButton" class="primary" style="width:100%" onclick="login()">Masuk ke dashboard</button></div>`}
-async function login(){if(!configured()){$("apiUrlMessage").textContent="Backend belum terhubung. Tempel URL Web App dan klik Simpan dan uji koneksi.";return}let p=$("adminPass").value;if(!p)return toast("Masukkan password admin.");let btn=$("loginButton"),msg=$("loginMessage");btn.disabled=true;btn.textContent="Checking login...";msg.textContent="Menghubungi Google Apps Script...";try{let r=await post({action:"adminList",password:p});if(!r.success)throw Error(r.message||"Password admin salah.");if(!btn.isConnected||!$("adminModal").classList.contains("open"))return;adminPassword=p;adminProducts=r.products||[];storePhone=phoneNumber(r.whatsapp||CONFIG.WHATSAPP_NUMBER);adminTab="list";dashboard();toast("Login admin berhasil.")}catch(e){msg.textContent=e.message;btn.disabled=false;btn.textContent="Masuk ke dashboard"}}
+const ADMIN_STORAGE = "titipin.admin.session.v1:";
+let adminCredential = null, adminExpiryTimer = null, adminRoute = "";
+
+function getAdminCredential() {
+  const endpoint = getApiUrl();
+  if (adminCredential?.endpoint === endpoint) return adminCredential;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(ADMIN_STORAGE + endpoint));
+    if (saved?.endpoint === endpoint && /^[a-f0-9]{64}$/.test(saved.token) && Number.isFinite(saved.expiresAt)) return saved;
+  } catch {}
+  return null;
+}
+function saveAdminCredential(session) {
+  adminCredential = session;
+  try {sessionStorage.setItem(ADMIN_STORAGE + session.endpoint, JSON.stringify(session));}
+  catch {toast("Sesi tersedia selama halaman ini terbuka. Browser membatasi penyimpanan tab.");}
+}
+function forgetAdminCredential(session) {
+  if (adminCredential?.token === session.token) adminCredential = null;
+  try {
+    const key = ADMIN_STORAGE + session.endpoint;
+    if (JSON.parse(sessionStorage.getItem(key))?.token === session.token) sessionStorage.removeItem(key);
+  } catch {}
+}
+function expireAdminSession(session) {
+  if (getAdminCredential()?.token !== session.token) return;
+  forgetAdminCredential(session);
+  adminSession++;
+  adminProducts=[]; formVariants=[]; formImages=[];
+  if (view === "admin") loginScreen("Sesi admin telah berakhir. Silakan masuk kembali.");
+}
+function watchAdminExpiry(session) {
+  clearTimeout(adminExpiryTimer);
+  adminExpiryTimer=setTimeout(()=>expireAdminSession(session), Math.max(0,session.expiresAt-Date.now()));
+}
+function checkAdminClock() {
+  const session=getAdminCredential();
+  if (session && session.expiresAt<=Date.now())expireAdminSession(session);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAdminClock();});
+window.addEventListener("pageshow",checkAdminClock);
+
+async function adminCall(payload) {
+  const session=getAdminCredential(), screen=adminSession;
+  if (!session || session.closing || session.expiresAt<=Date.now()) {
+    if (session && !session.closing) expireAdminSession(session);
+    throw Error("Silakan masuk kembali.");
+  }
+  const response=await post({...payload,sessionToken:session.token},session.endpoint);
+  if (response.code==="session_invalid") {
+    expireAdminSession(session);
+    throw Error(response.message);
+  }
+  if (screen!==adminSession || getAdminCredential()?.token!==session.token || view!=="admin") {
+    throw Error("Halaman admin sudah berubah.");
+  }
+  return response;
+}
+
+function openAdmin(){navigate("/admin");}
+function loginScreen(message="") {
+  const body=$("adminBody");
+  body.inert=false;
+  body.innerHTML=`<section class="admin-login">
+    <h2>Masuk ke TITIPIN</h2>
+    <form id="adminLoginForm"><label for="adminPass">Kata sandi admin</label>
+      <input id="adminPass" type="password" required autocomplete="current-password">
+      <p id="loginMessage" class="note" role="status">${esc(message)}</p>
+      <button class="primary" id="loginButton" type="submit">Masuk ke dashboard</button>
+    </form>
+    <details ${configured()?"":"open"}><summary>Pengaturan koneksi toko</summary>
+      <label for="apiUrlInput">URL Google Apps Script</label>
+      <input id="apiUrlInput" type="url" value="${esc(configured()?getApiUrl():"")}" placeholder="https://script.google.com/macros/s/.../exec">
+      <button id="testBackend" class="secondary" onclick="saveBackendUrl()">Simpan dan uji koneksi</button>
+      <p class="note" id="apiUrlMessage" role="status">${configured()?"URL untuk perangkat ini sudah diatur.":"Hubungkan toko melalui URL Web App yang berakhiran /exec."}</p>
+    </details></section>`;
+  $("adminLoginForm").onsubmit=event=>{event.preventDefault();login();};
+}
+async function login() {
+  if (!configured()){$("adminBody").querySelector("details").open=true;$("apiUrlInput").focus();return;}
+  const pass=$("adminPass"), button=$("loginButton"), message=$("loginMessage");
+  if(!pass?.value || button.disabled)return;
+  const endpoint=getApiUrl(), token=uniqueId()+uniqueId(), screen=adminSession;
+  button.disabled=true;message.textContent="Memeriksa login…";
+  try {
+    const result=await post({action:"adminLogin",password:pass.value,sessionToken:token},endpoint);
+    if(!result.success)throw Error(result.message || "Login gagal.");
+    if(!Number.isFinite(result.expiresAt))throw Error("Perbarui deployment Code.gs ke versi sesi login.");
+    if(screen!==adminSession || !button.isConnected || endpoint!==getApiUrl()) {
+      await post({action:"adminLogout",sessionToken:token},endpoint);return;
+    }
+    pass.value="";
+    const session={token,endpoint,expiresAt:result.expiresAt};
+    saveAdminCredential(session);
+    await enterAdminPage(true);
+  } catch(error){message.textContent=error.message;} finally{button.disabled=false;}
+}
+window.addEventListener("storage",event=>{
+  if(view==="admin" && (event.key===API_URL_KEY || event.key===null)){
+    leaveAdminPage();enterAdminPage(true);
+  }
+});
+function leaveAdminPage() {
+  adminRoute="";adminSession++;
+  adminProducts=[];formImages=[];formVariants=[];
+  $("adminBody").replaceChildren();
+  $("adminBody").inert=false;
+}
+function logoutPending(message) {
+  $("adminBody").inert=false;
+  $("adminBody").innerHTML=`<p role="status">${esc(message)}</p><button class="secondary" onclick="logoutAdmin()">Selesaikan logout</button>`;
+}
+async function logoutAdmin() {
+  const session=getAdminCredential();
+  if(!session){loginScreen("Anda telah keluar.");return;}
+  const screen=++adminSession;
+  session.closing=true;saveAdminCredential(session);
+  adminProducts=[];formImages=[];formVariants=[];
+  $("adminBody").inert=false;
+  $("adminBody").innerHTML='<p role="status">Mengakhiri sesi…</p>';
+  try {
+    const result=await post({action:"adminLogout",sessionToken:session.token},session.endpoint);
+    if(!result.success)throw Error(result.message);
+    forgetAdminCredential(session);
+    if(view==="admin" && screen===adminSession)loginScreen("Anda telah keluar.");
+  } catch(error) {
+    if(view==="admin" && screen===adminSession)logoutPending("Koneksi terputus. Tekan tombol di bawah untuk mengakhiri sesi di server.");
+  }
+}
+async function enterAdminPage(force=false) {
+  const route=location.hash;
+  if(!force && route===adminRoute)return;
+  adminRoute=route;adminSession++;
+  const screen=adminSession, session=getAdminCredential(), body=$("adminBody");
+  body.inert=false;
+  if(!session){loginScreen();return;}
+  if(session.expiresAt<=Date.now()){expireAdminSession(session);return;}
+  watchAdminExpiry(session);
+  if(session.closing){logoutPending("Sesi ini sedang menunggu konfirmasi logout.");return;}
+  body.innerHTML='<p role="status">Memuat halaman admin…</p>';
+  try {
+    if(!await getAdminProducts())return;
+    dashboard();
+  } catch(error) {
+    if(screen!==adminSession || view!=="admin")return;
+    body.innerHTML=`<p role="status">${esc(error.message)}</p>
+      <button class="secondary" onclick="enterAdminPage(true)">Coba lagi</button>
+      <button class="secondary" onclick="logoutAdmin()">Keluar</button>`;
+  }
+}
+function dashboard() {
+  if(view!=="admin" || !getAdminCredential() || getAdminCredential().closing)return;
+  const route=location.hash.slice(1).split("?")[0];
+  const tabs=[["/admin","Daftar produk"],["/admin/baru","Tambah produk"],["/admin/pesanan","Pesanan"],["/admin/kontak","Kontak toko"]];
+  $("adminBody").innerHTML=`<nav class="tabs" aria-label="Menu pengelolaan">
+    ${tabs.map(([url,label])=>`<a class="tab ${url===route?'active':''}" ${url===route?'aria-current="page"':''} href="#${url}">${label}</a>`).join("")}
+    <button type="button" class="tab" onclick="logoutAdmin()">Keluar</button>
+    </nav><section id="adminContent"></section>`;
+  if(route==="/admin/baru")productForm();
+  else if(route==="/admin/edit"){
+    const id=new URLSearchParams(location.hash.split("?")[1]).get("id");
+    const product=adminProducts.find(p=>p.id===id);
+    if(product)productForm(product);
+    else $("adminContent").innerHTML='<p>Produk tidak ditemukan.</p><a href="#/admin">Kembali ke daftar produk</a>';
+  } else if(route==="/admin/pesanan")renderAdminOrders();
+  else if(route==="/admin/kontak")contactSettings();
+  else adminList();
+}
+
 async function getAdminProducts() {
   const session=adminSession;
-  const result=await post({action:"adminList",password:adminPassword});
+  const result=await adminCall({action:"adminList"});
   if(session!==adminSession)return false;
   if(!result.success)throw Error(result.message);
   adminProducts=result.products || [];
   storePhone=phoneNumber(result.whatsapp || CONFIG.WHATSAPP_NUMBER);
   return true;
 }
-function dashboard(){$("adminBody").innerHTML=`<div class="tabs"><button class="tab ${adminTab==='list'?'active':''}" onclick="adminTab='list';dashboard()">Daftar produk</button><button class="tab ${adminTab==='form'?'active':''}" onclick="adminTab='form';dashboard()">＋ Tambah produk</button><button class="tab ${adminTab==='orders'?'active':''}" onclick="adminTab='orders';dashboard()">Pesanan</button><button class="tab ${adminTab==='settings'?'active':''}" onclick="adminTab='settings';dashboard()">Kontak toko</button><button class="tab" onclick="loginScreen('Anda telah keluar.')">Keluar</button></div><div id="adminContent"></div>`;adminTab==="form"?productForm():adminTab==="settings"?contactSettings():adminTab==="orders"?renderAdminOrders():adminList()}
 function contactSettings() {
   $("adminContent").innerHTML = `<form id="contactForm" class="field"><label for="storePhone">WhatsApp penerima pesanan</label><input type="tel" id="storePhone" required value="${esc(storePhone)}" placeholder="6281234567890"><small>Nomor ini berlaku untuk semua pembeli yang terhubung ke katalog toko.</small><button class="primary">Simpan kontak</button></form>`;
   $("contactForm").onsubmit = async event => {
@@ -690,7 +875,7 @@ function contactSettings() {
     if (!number) {toast("Periksa kembali nomor dan kode negara.");return;}
     button.disabled=true;
     try {
-      const result=await post({action:"saveContact", password:adminPassword, whatsapp:number});
+      const result=await adminCall({action:"saveContact", whatsapp:number});
       if (!result.success) throw Error(result.message);
       storePhone=number;
       if(view==="cart") renderCartPage();
@@ -698,7 +883,7 @@ function contactSettings() {
     } catch(error){toast(error.message);} finally{button.disabled=false;}
   };
 }
-function adminList(){let c=$("adminContent");c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px"><div><b style="font:800 13px Manrope">Kelola produk</b><div class="note">${adminProducts.length} produk terdaftar</div></div><button class="secondary" onclick="refreshAdmin()">↻ Refresh</button></div><div class="admin-filters"><input aria-label="Cari produk admin" placeholder="Cari nama atau kategori" value="${esc(adminQuery)}" oninput="adminQuery=this.value;filterAdmin()"><select aria-label="Status produk" onchange="adminFilter=this.value;filterAdmin()"><option value="all">Semua status</option><option value="active" ${adminFilter==='active'?'selected':''}>Aktif</option><option value="off" ${adminFilter==='off'?'selected':''}>Nonaktif</option><option value="empty" ${adminFilter==='empty'?'selected':''}>Stok habis</option></select></div><p id="adminMatches" class="note" role="status"></p><div class="admin-list">${adminProducts.length?adminProducts.map(p=>`<div class="admin-product" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(imageForCard(p))}" onerror="this.style.visibility='hidden'"><div><strong>${esc(p.name)} <span class="pill ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span></strong><small>${esc(p.category)} · Mulai ${money(priceForProduct(p))} · Stok ${Number(p.stock)||0} · ${variantsOf(p).length} varian</small></div><div class="admin-actions"><button onclick="edit(${actionArg(p.id)})">Edit</button><button class="delete" onclick="removeProduct(${actionArg(p.id)})">Hapus</button></div></div>`).join(''):'<p class="note">Belum ada produk. Pilih Tambah produk untuk menambahkan katalog.</p>'}</div>`;filterAdmin()}
+function adminList(){let c=$("adminContent");c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px"><div><b style="font:800 13px Manrope">Kelola produk</b><div class="note">${adminProducts.length} produk terdaftar</div></div><button class="secondary" onclick="refreshAdmin()">↻ Refresh</button></div><div class="admin-filters"><input aria-label="Cari produk admin" placeholder="Cari nama atau kategori" value="${esc(adminQuery)}" oninput="adminQuery=this.value;filterAdmin()"><select aria-label="Status produk" onchange="adminFilter=this.value;filterAdmin()"><option value="all">Semua status</option><option value="active" ${adminFilter==='active'?'selected':''}>Aktif</option><option value="off" ${adminFilter==='off'?'selected':''}>Nonaktif</option><option value="empty" ${adminFilter==='empty'?'selected':''}>Stok habis</option></select></div><p id="adminMatches" class="note" role="status"></p><div class="admin-list">${adminProducts.length?adminProducts.map(p=>`<div class="admin-product" data-id="${esc(p.id)}"><img loading="lazy" src="${esc(imageForCard(p))}" onerror="this.style.visibility='hidden'"><div><strong>${esc(p.name)} <span class="pill ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span></strong><small>${esc(p.category)} · Mulai ${money(priceForProduct(p))} · Stok ${Number(p.stock)||0} · ${variantsOf(p).length} varian</small></div><div class="admin-actions"><button onclick="edit(${actionArg(p.id)})">Edit</button><button class="delete" onclick="confirmProductRemoval(this,${actionArg(p.id)})">Hapus</button></div></div>`).join(''):'<p class="note">Belum ada produk. Pilih Tambah produk untuk menambahkan katalog.</p>'}</div>`;filterAdmin()}
 function filterAdmin() {
   const records = new Map(adminProducts.map(p => [p.id, p]));
   let count=0;
@@ -712,7 +897,7 @@ function filterAdmin() {
   $("adminMatches").textContent=count+" produk ditampilkan";
 }
 function newVariant(name="",price="",stock=0,images=[]){return {id:"v_"+Math.random().toString(36).slice(2,10),name,price,stock,images:images.map(x=>({...x}))}}
-function productForm(p={}){formImages=(p.variants?.length && Array.isArray(p.images)?p.images:productImages(p)).map(x=>({...x}));formVariants=variantsOf(p).map(v=>({...v,images:v.images.map(im=>({...im}))}));$("adminContent").innerHTML=`<div style="font:800 13px Manrope;margin-bottom:14px">${p.id?'Edit produk':'Tambah produk'}</div><form id="productForm" data-revision="${esc(p.revision || p.updatedAt || '')}" data-existing="${p.id?'1':'0'}"><input type="hidden" name="id" value="${esc(p.id||uniqueId())}"><div class="form-grid"><div class="field"><label>Nama produk *</label><input name="name" required value="${esc(p.name||'')}" placeholder="Contoh: Basic Cotton T-Shirt"></div><div class="field"><label>Kategori *</label><input name="category" required value="${esc(p.category||'')}" placeholder="Fashion, Beauty, Shoes..."></div><div class="field"><label>Harga pembanding (opsional)</label><input name="originalPrice" type="number" min="0" value="${esc(p.originalPrice||'')}" placeholder="180000"></div><div class="field"><label>Label produk</label><input name="tag" value="${esc(p.tag||'')}" placeholder="Best seller / New / Limited"></div></div><div class="field"><label>Deskripsi produk</label><textarea name="description">${esc(p.description||'')}</textarea></div><div class="admin-section-title">Foto produk <span class="note">(wajib untuk produk tanpa varian)</span></div><div class="upload-box"><input id="productImageFiles" type="file" accept="image/*" multiple><div class="upload-hint">Pilih beberapa foto sekaligus. Foto akan diunggah ke folder Google Drive TITIPIN saat produk disimpan.</div><div id="productImagePreviews" class="upload-grid"></div></div><div id="simpleFields" class="form-grid"><div class="field"><label for="basePrice">Harga produk (Rp)</label><input id="basePrice" name="price" type="number" min="0" value="${esc(p.price??'')}"></div><div class="field"><label for="baseStock">Stok produk</label><input id="baseStock" name="stock" type="number" min="0" step="1" value="${esc(p.stock??0)}"></div></div><div class="admin-section-title">Varian produk <span class="note">(opsional, untuk pilihan ukuran atau warna)</span></div><div id="variantEditor" class="variant-admin-list"></div><button type="button" class="secondary" onclick="addVariantDraft()">＋ Tambah varian</button><div class="field" style="margin-top:18px"><label><input type="checkbox" name="active" ${p.active===false?'':'checked'} style="width:auto;vertical-align:middle;margin-right:6px"> Tampilkan produk di katalog user</label></div><div class="upload-progress" id="uploadProgress"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="primary" type="submit">${p.id?'Simpan perubahan':'Simpan produk'}</button><button class="secondary" type="button" onclick="adminTab='list';dashboard()">Batal</button></div></form>`;renderProductImagePreviews();renderVariantEditor();$("productImageFiles").onchange=e=>handleImageFiles(e.target.files,"product");$("productForm").onsubmit=saveProduct}
+function productForm(p={}){formImages=(p.variants?.length && Array.isArray(p.images)?p.images:productImages(p)).map(x=>({...x}));formVariants=variantsOf(p).map(v=>({...v,images:v.images.map(im=>({...im}))}));$("adminContent").innerHTML=`<div style="font:800 13px Manrope;margin-bottom:14px">${p.id?'Edit produk':'Tambah produk'}</div><form id="productForm" data-revision="${esc(p.revision || p.updatedAt || '')}" data-existing="${p.id?'1':'0'}"><input type="hidden" name="id" value="${esc(p.id||uniqueId())}"><div class="form-grid"><div class="field"><label>Nama produk *</label><input name="name" required value="${esc(p.name||'')}" placeholder="Contoh: Basic Cotton T-Shirt"></div><div class="field"><label>Kategori *</label><input name="category" required value="${esc(p.category||'')}" placeholder="Fashion, Beauty, Shoes..."></div><div class="field"><label>Harga pembanding (opsional)</label><input name="originalPrice" type="number" min="0" value="${esc(p.originalPrice||'')}" placeholder="180000"></div><div class="field"><label>Label produk</label><input name="tag" value="${esc(p.tag||'')}" placeholder="Best seller / New / Limited"></div></div><div class="field"><label>Deskripsi produk</label><textarea name="description">${esc(p.description||'')}</textarea></div><div class="admin-section-title">Foto produk <span class="note">(wajib untuk produk tanpa varian)</span></div><div class="upload-box"><input id="productImageFiles" type="file" accept="image/*" multiple><div class="upload-hint">Pilih beberapa foto sekaligus. Foto akan diunggah ke folder Google Drive TITIPIN saat produk disimpan.</div><div id="productImagePreviews" class="upload-grid"></div></div><div id="simpleFields" class="form-grid"><div class="field"><label for="basePrice">Harga produk (Rp)</label><input id="basePrice" name="price" type="number" min="0" value="${esc(p.price??'')}"></div><div class="field"><label for="baseStock">Stok produk</label><input id="baseStock" name="stock" type="number" min="0" step="1" value="${esc(p.stock??0)}"></div></div><div class="admin-section-title">Varian produk <span class="note">(opsional, untuk pilihan ukuran atau warna)</span></div><div id="variantEditor" class="variant-admin-list"></div><button type="button" class="secondary" onclick="addVariantDraft()">＋ Tambah varian</button><div class="field" style="margin-top:18px"><label><input type="checkbox" name="active" ${p.active===false?'':'checked'} style="width:auto;vertical-align:middle;margin-right:6px"> Tampilkan produk di katalog user</label></div><div class="upload-progress" id="uploadProgress"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="primary" type="submit">${p.id?'Simpan perubahan':'Simpan produk'}</button><button class="secondary" type="button" onclick="navigate('/admin')">Batal</button></div></form>`;renderProductImagePreviews();renderVariantEditor();$("productImageFiles").onchange=e=>handleImageFiles(e.target.files,"product");$("productForm").onsubmit=saveProduct}
 function renderProductImagePreviews(){let box=$("productImagePreviews");if(!box)return;box.innerHTML=formImages.map((im,i)=>`<div class="upload-thumb"><img src="${esc(im.preview||im.url)}" alt="Foto produk"><button type="button" onclick="removeDraftImage('product',${i})">×</button></div>`).join("")}
 function renderVariantEditor(){let box=$("variantEditor");if(!box)return;const simple=formVariants.length===0;$("simpleFields").hidden=!simple;for(const el of $("simpleFields").querySelectorAll("input")){el.required=simple;el.disabled=!simple}box.innerHTML=formVariants.map((v,i)=>`<div class="variant-admin-card"><div class="variant-admin-head"><strong>VARIAN ${i+1}</strong><button type="button" onclick="removeVariantDraft(${i})">Hapus varian</button></div><div class="variant-fields"><div class="field"><label>Nama varian *</label><input data-vindex="${i}" data-vfield="name" value="${esc(v.name)}" placeholder="Black / Size M" required></div><div class="field"><label>Harga (Rp) *</label><input data-vindex="${i}" data-vfield="price" type="number" min="0" value="${esc(v.price)}" required placeholder="150000"></div><div class="field"><label>Stok *</label><input data-vindex="${i}" data-vfield="stock" type="number" min="0" value="${esc(v.stock)}" required></div></div><div class="upload-caption">Foto khusus varian ini *</div><div class="upload-box"><input type="file" accept="image/*" multiple data-vupload="${i}"><div class="upload-hint">Saat varian dipilih di halaman produk, foto ini akan otomatis ditampilkan.</div><div class="upload-grid">${(v.images||[]).map((im,j)=>`<div class="upload-thumb"><img src="${esc(im.preview||im.url)}" alt="Foto varian"><button type="button" onclick="removeDraftImage('variant',${i},${j})">×</button></div>`).join('')}</div></div></div>`).join('');box.querySelectorAll('[data-vindex]').forEach(el=>el.addEventListener('input',()=>{let i=Number(el.dataset.vindex),field=el.dataset.vfield;formVariants[i][field]=el.value}));box.querySelectorAll('[data-vupload]').forEach(el=>el.addEventListener('change',e=>handleImageFiles(e.target.files,'variant',Number(el.dataset.vupload))))}
 function addVariantDraft(){formVariants.push(newVariant(`Varian ${formVariants.length+1}`,"",0,[]));renderVariantEditor()}
@@ -750,7 +935,7 @@ async function saveProduct(event) {
     for (let start=0; start<pending.length; start+=4) {
       const batch = pending.slice(start, start+4);
       progress.textContent = "Mengunggah foto "+(start+1)+"–"+(start+batch.length)+" dari "+pending.length+"…";
-      const result = await post({action:"uploadImages", password:adminPassword,
+      const result = await adminCall({action:"uploadImages",
         files:batch.map(({name,mimeType,data}) => ({name,mimeType,data}))});
       if (!result.success || result.files?.length !== batch.length) throw Error(result.message || "Unggah foto belum selesai.");
       batch.forEach((image,i) => {
@@ -767,12 +952,12 @@ async function saveProduct(event) {
     product.price = product.variants.length ? Math.min(...product.variants.map(v=>v.price)) : +product.price;
     product.stock = product.variants.length ? product.variants.reduce((n,v)=>n+v.stock,0) : +product.stock;
     progress.textContent = "Menyimpan produk…";
-    const result = await post({action:"saveProduct", password:adminPassword, product});
+    const result = await adminCall({action:"saveProduct", product});
     if (!result.success) throw Error(result.message);
     const index = adminProducts.findIndex(p => p.id === result.product.id);
     if (index < 0) adminProducts.push(result.product); else adminProducts[index] = result.product;
     syncCatalog();
-    adminTab="list"; dashboard(); toast("Produk berhasil disimpan.");
+    navigate("/admin");toast("Produk berhasil disimpan.");
   } catch(error) { progress.textContent=error.message; toast(error.message); }
   finally { savingProduct=false; $("adminBody").inert=false; button.disabled=false; }
 }
@@ -783,11 +968,26 @@ function syncCatalog() {
   renderCategories();
   renderRoute();
 }
-function edit(id){let p=adminProducts.find(x=>x.id===id);if(!p)return;adminTab='form';dashboard();productForm(p)}
-async function removeProduct(id){let p=adminProducts.find(x=>x.id===id);if(!p||!confirm(`Hapus produk "${p.name}"?`))return;try{const session=adminSession;let r=await post({action:'deleteProduct',password:adminPassword,id,expectedRevision:p.revision||p.updatedAt||''});if(session!==adminSession)return;if(!r.success)throw Error(r.message);adminProducts=adminProducts.filter(x=>x.id!==id);syncCatalog();dashboard();toast('Produk dihapus.')}catch(e){toast(e.message)}}
+function edit(id){navigate("/admin/edit?id="+encodeURIComponent(id));}
+function confirmProductRemoval(trigger,id) {
+  const row=trigger.closest(".admin-product");
+  if(row.querySelector(".delete-confirm"))return;
+  const product=adminProducts.find(p=>p.id===id);
+  if(!product)return;
+  const panel=document.createElement("div");
+  panel.className="delete-confirm";
+  panel.innerHTML=`<span>Hapus produk <strong>${esc(product.name)}</strong>?</span>
+    <button type="button" class="secondary">Batal</button><button type="button" class="secondary">Ya, hapus</button>`;
+  const [cancel,remove]=panel.querySelectorAll("button");
+  cancel.onclick=()=>{panel.remove();trigger.focus();};
+  remove.onclick=async()=>{remove.disabled=true;cancel.disabled=true;try{await removeProduct(id);}finally{remove.disabled=false;cancel.disabled=false;}};
+  row.append(panel);cancel.focus();
+}
+async function removeProduct(id){let p=adminProducts.find(x=>x.id===id);if(!p)return;try{const session=adminSession;let r=await adminCall({action:'deleteProduct',id,expectedRevision:p.revision||p.updatedAt||''});if(session!==adminSession)return;if(!r.success)throw Error(r.message);adminProducts=adminProducts.filter(x=>x.id!==id);syncCatalog();dashboard();toast('Produk dihapus.')}catch(e){toast(e.message)}}
 async function refreshAdmin(){try{if(!await getAdminProducts())return;syncCatalog();dashboard();toast('Data diperbarui.')}catch(e){toast(e.message)}}
 function setView(v){if(v==="track"){navigate("/track");return}if(v==="orders"){orders();return}if(v==="contact"){wa("Halo "+CONFIG.STORE_NAME+", saya ingin bertanya mengenai layanan jastip.");return}if(v==="admin"){openAdmin();return}view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='favorites'){category='All products';renderCategories();render();navigate('/');setTimeout(()=>render(),0)}else if(v==='orders')orders();else if(v==='contact')wa(`Halo ${CONFIG.STORE_NAME}, saya ingin bertanya mengenai layanan jastip.`);else if(v==='admin')openAdmin();else{category='All products';renderCategories();navigate('/');if(v==='explore')setTimeout(scrollToCatalog,30)}}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('searchInput').addEventListener('input',()=>{if(view==='cart'||view==='product'||view==='track'){view='home';navigate('/')}render()});$('sortSelect').addEventListener('change',render);$('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',renderRoute);updateCount();document.addEventListener("keydown",e=>{if(e.key==="Escape"){const el=document.querySelector(".backdrop.open");if(el)closeModal(el.id)}});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('searchInput').addEventListener('input',()=>{if(view==='cart'||view==='product'||view==='track'||view==='admin'){view='home';navigate('/')}render()});$('sortSelect').addEventListener('change',render);$('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',renderRoute);updateCount();document.addEventListener("keydown",e=>{if(e.key==="Escape"){const el=document.querySelector(".backdrop.open");if(el)closeModal(el.id)}});
+if(/^#\/admin(?:[/?]|$)/.test(location.hash))renderRoute();
 load();
 
 </script>
