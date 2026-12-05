@@ -73,15 +73,36 @@ if(catalogRouteNeedsData())document.documentElement.classList.add("catalog-wait"
 .catalog-wait #catalogFirstPaint{display:grid;place-items:center;position:fixed;inset:0;background:var(--paper,#f7f7f5);z-index:1000}
 .catalog-wait .app,.catalog-wait .mobile-bottom,.catalog-wait #backendStatus{visibility:hidden}
 #catalogFirstPaint>div{display:grid;justify-items:center;gap:14px;color:#171717;font-weight:700}
-.catalog-spinner{display:block;width:30px;height:30px;border-radius:50%;border:3px solid #ddd;border-top-color:#333;animation:catalog-turn .7s linear infinite}
-@keyframes catalog-turn{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.catalog-spinner{animation:none}}
 body .swal2-container.titipin-catalog-loader{z-index:1100;background:var(--paper,#f7f7f5)}
 .titipin-catalog-loader .swal2-popup{font-family:inherit;width:min(24em,92vw)}
+#catalogFirstPaint,.swal2-container.titipin-catalog-loader{--loader-bg:#f7f7f0}
+.catalog-wait #catalogFirstPaint,body .swal2-container.titipin-catalog-loader{background:var(--loader-bg)}
+#catalogFirstPaint .loading-card,.titipin-catalog-loader .swal2-popup{box-sizing:border-box;width:min(330px,88vw);padding:30px 26px;border:1px solid #e6e6dc;border-radius:22px;background:#fff;box-shadow:0 12px 40px #2226110a;text-align:left;color:#191b13}
+.catalog-wait:has(.titipin-catalog-loader) #catalogFirstPaint{visibility:hidden}
+#catalogFirstPaint .loading-card,.loading-content{display:grid;justify-items:start;gap:20px}
+.loading-brand{display:flex;align-items:center;gap:9px;font:800 14px Manrope,sans-serif;letter-spacing:.18em}
+.loading-mark{display:grid;place-items:center;width:36px;height:36px;background:#e9ff65;border-radius:11px;font:800 19px Manrope,sans-serif;letter-spacing:0}
+.loading-title{font:700 21px Manrope,sans-serif}
+.loading-bar{width:100%;height:4px;background:#ebede3;border-radius:4px;overflow:hidden}
+.loading-bar::before{content:"";display:block;width:45%;height:100%;border-radius:4px;background:#697227;animation:catalog-slide 1.4s ease-in-out infinite alternate}
+@keyframes catalog-slide{from{transform:translateX(0)}to{transform:translateX(123%)}}
+@media(prefers-reduced-motion:reduce){.loading-bar::before{animation:none;transform:translateX(60%)}}
+.titipin-catalog-loader .swal2-html-container{padding:0;margin:0;text-align:left}
+.order-tools,.order-actions,.pending-card>div{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+.order-tools label,.order-actions label{display:grid;gap:5px;font-size:13px;font-weight:700}
+.order-tools label:first-child{flex:1 1 220px}.order-tools input,.order-tools select{width:100%;box-sizing:border-box;font:inherit;padding:11px;border:1px solid #d8d8d2;border-radius:10px;background:#fff}
+#orderListMessage{color:#54554b;font-size:14px;min-height:1.3em}
+.order-line{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.admin-order{gap:16px}.order-line small{display:block;margin-top:3px}
+.order-state{font-size:12px;font-weight:700;color:#424a15;background:#eef2d7;padding:5px 10px;border-radius:20px}
+.admin-order summary{cursor:pointer;font-weight:650}.admin-order details ul{margin-top:10px}
+.order-actions{border-top:1px solid var(--line);padding-top:12px}.order-actions select{margin:0}
+.order-actions a,.pending-card a{text-decoration:none}.pending-card p{margin:0}
+@media(max-width:550px){.order-tools label,.order-actions label{flex:1 1 100%}.order-actions .primary,.order-actions .secondary{flex:1;text-align:center}}
 </style>
 </head>
 <body>
-<div id="catalogFirstPaint" role="status" aria-live="polite"><div><span class="catalog-spinner" aria-hidden="true"></span>Memuat katalog TITIPIN…</div></div>
+<div id="catalogFirstPaint" role="status" aria-live="polite"><div class="loading-card"><div class="loading-content"><span aria-hidden="true" class="loading-brand"><span class="loading-mark">T</span>TITIPIN</span><strong class="loading-title">Menyiapkan katalog…</strong><span class="loading-bar" aria-hidden="true"></span></div></div></div>
 <div class="app">
   <aside class="sidebar">
     <div class="brand"><span class="mark">T</span><span>TITIPIN<small>YOUR PERSONAL SHOPPER</small></span></div>
@@ -256,7 +277,7 @@ function saveLocal() {
 }
 function updateCount(){$("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||0),0)}
 function jsonp(action, url=getApiUrl()){return new Promise((resolve,reject)=>{if(!url)return reject(Error("URL Web App belum diatur."));let cb="jastip_"+uniqueId(),s=document.createElement("script"),timer=setTimeout(()=>finish(Error("Request timeout")),20000);function finish(err,data){clearTimeout(timer);delete window[cb];s.remove();err?reject(err):resolve(data)}window[cb]=d=>finish(null,d);s.onerror=()=>finish(Error("Tidak dapat mengakses Apps Script. Periksa deployment dan izin akses Anyone."));s.src=url+"?action="+encodeURIComponent(action)+"&callback="+cb+"&t="+Date.now();document.body.appendChild(s)})}
-function post(payload,endpoint=getApiUrl()){return new Promise((resolve,reject)=>{if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))return reject(Error("URL Web App belum diatur."));let frame=document.createElement("iframe"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+uniqueId();frame.name=requestId;frame.hidden=true;document.body.appendChild(frame);payload={...payload,requestId,replyOrigin:location.origin};form.method="POST";form.action=endpoint;form.target=requestId;form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();frame.remove();clearTimeout(timer)}function receive(e){if(!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(e.origin)||!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},90000);form.submit()})}
+function post(payload,endpoint=getApiUrl(),timeout=90000){return new Promise((resolve,reject)=>{if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))return reject(Error("URL Web App belum diatur."));let frame=document.createElement("iframe"),form=document.createElement("form"),input=document.createElement("input"),done=false,requestId="req_"+uniqueId();frame.name=requestId;frame.hidden=true;document.body.appendChild(frame);payload={...payload,requestId,replyOrigin:location.origin};form.method="POST";form.action=endpoint;form.target=requestId;form.style.display="none";input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);function clean(){window.removeEventListener("message",receive);form.remove();frame.remove();clearTimeout(timer)}function receive(e){if(!/^https:\/\/(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|script\.google\.com)$/i.test(e.origin)||!e.data||e.data.__jastip!==true||e.data.requestId!==requestId)return;done=true;clean();resolve(e.data.result||{})}window.addEventListener("message",receive);let timer=setTimeout(()=>{if(!done){clean();reject(Error("Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App versi terbaru dan aksesnya Anyone."))}},timeout);form.submit()})}
 async function saveBackendUrl() {
   const url=$("apiUrlInput").value.trim().replace(/\/+$/, "");
   const message=$("apiUrlMessage");
@@ -285,7 +306,7 @@ async function saveBackendUrl() {
 }
 let catalogDialogOpen=false;
 function syncCatalogLoader() {
-  const busy=catalogState==="loading" && catalogRouteNeedsData();
+  const busy=catalogState==="loading" && catalogRouteNeedsData() && !(location.hash==="#/cart" && getPendingCheckout());
   document.documentElement.classList.toggle("catalog-wait",busy);
   if(!busy){
     if(catalogDialogOpen){
@@ -298,11 +319,11 @@ function syncCatalogLoader() {
   try {
     catalogDialogOpen=true;
     window.Swal.fire({
-      titleText:"Memuat katalog TITIPIN…",showConfirmButton:false,
+      html:$("catalogFirstPaint").firstElementChild.innerHTML,showConfirmButton:false,
       allowOutsideClick:false, allowEscapeKey:false, returnFocus:false,
       showClass:{popup:"",backdrop:"",icon:""},hideClass:{popup:"",backdrop:"",icon:""},
       customClass:{container:"titipin-catalog-loader"},
-      didOpen:()=>{if(catalogDialogOpen)window.Swal.showLoading();}
+      didOpen:popup=>{popup.setAttribute("aria-label","Menyiapkan katalog TITIPIN");}
     });
   } catch {catalogDialogOpen=false;}
 }
@@ -526,7 +547,7 @@ function renderCartPage(){
     $("cartPage").innerHTML='<div class="cart-empty"><h2>Keranjang menunggu katalog toko</h2><p>Isi keranjang tersimpan hingga katalog terhubung.</p><button class="secondary" onclick="load()">Muat ulang katalog</button></div>';
     return;
   }
-  let items=cartEntries(),total=items.reduce((s,x)=>s+x.price*x.qty,0);if(!items.length){$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-empty"><div class="empty-icon">🛍️</div><h2>Keranjang kamu masih kosong</h2><p role="status">${esc(cartNotice)}</p><p>Temukan produk yang kamu suka dan tambahkan ke keranjang.</p><button class="primary" onclick="navigate('/')">Jelajahi produk</button></div>`;return}$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1><p class="note">${items.length} jenis produk di keranjang</p></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-layout"><section class="cart-panel"><h3>Produk pilihan</h3><p role="status" class="note">${esc(cartNotice)}</p>${items.map(x=>`<div class="cart-line"><img src="${esc(x.image)}" alt="${esc(x.p.name)}"><div><strong>${esc(x.p.name)}</strong><small>Varian: ${esc(x.v.name||'Standard')}</small><small>${money(x.price)} per item</small><div class="line-price">${money(x.price*x.qty)}</div></div><div class="cart-line-actions"><div class="qty"><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},1)" ${x.v.stock<=0||x.qty>=x.v.stock?'disabled':''}>＋</button></div><button class="remove-line" onclick="removeCartLine(${actionArg(x.id)},${actionArg(x.variantId||'default')})">Hapus</button></div></div>`).join('')}<div class="cart-summary"><span>Subtotal produk</span><span>${money(total)}</span></div><p class="checkout-note">Harga di atas merupakan subtotal produk. Biaya jasa jastip, ongkir, dan ketersediaan akhir akan dikonfirmasi admin melalui WhatsApp.</p></section><section class="checkout-panel"><h3>Checkout</h3><p class="note">Lengkapi informasi berikut sebelum melanjutkan ke WhatsApp.</p><form id="checkoutForm"><div class="field"><label for="customerName">Nama lengkap *</label><input id="customerName" maxlength="120" autocomplete="name" required placeholder="Nama penerima"></div><div class="field"><label for="customerPhone">Nomor WhatsApp *</label><input id="customerPhone" maxlength="24" autocomplete="tel" type="tel" required placeholder="08xxxxxxxxxx"></div><div class="field"><label for="customerAddress">Alamat pengiriman (opsional)</label><textarea id="customerAddress" maxlength="500" autocomplete="street-address" placeholder="Alamat lengkap jika menggunakan pengiriman"></textarea></div><div class="field"><label for="customerNote">Catatan pesanan (opsional)</label><textarea id="customerNote" maxlength="500" placeholder="Catatan ukuran, warna, atau permintaan khusus"></textarea></div><div class="cart-summary"><span>Total produk</span><span>${money(total)}</span></div><button class="primary" type="submit" ${checkoutBusy || !storePhone ? 'disabled' : ''}>${checkoutBusy ? 'Memeriksa katalog…' : 'Buat pesanan & buka WhatsApp'}</button><p class="note" role="status">${storePhone ? '' : 'Checkout menunggu admin mengatur nomor WhatsApp toko.'}</p><div role="status" id="orderFeedback"></div></form><p class="checkout-note">Setelah pesanan tercatat, WhatsApp admin akan terbuka dengan ringkasan pesanan. Tekan Kirim untuk mengonfirmasi.</p></section></div>`;const form=$("checkoutForm");
+  let items=cartEntries(),total=items.reduce((s,x)=>s+x.price*x.qty,0);if(!items.length){$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-empty"><div class="empty-icon">🛍️</div><h2>Keranjang kamu masih kosong</h2><p role="status">${esc(cartNotice)}</p><p>Temukan produk yang kamu suka dan tambahkan ke keranjang.</p><button class="primary" onclick="navigate('/')">Jelajahi produk</button></div>`;return}$("cartPage").innerHTML=`<div class="cart-heading"><div><div class="category">YOUR BAG</div><h1>Keranjang belanja</h1><p class="note">${items.length} jenis produk di keranjang</p></div><button class="secondary" onclick="navigate('/')">← Lanjut belanja</button></div><div class="cart-layout"><section class="cart-panel"><h3>Produk pilihan</h3><p role="status" class="note">${esc(cartNotice)}</p>${items.map(x=>`<div class="cart-line"><img src="${esc(x.image)}" alt="${esc(x.p.name)}"><div><strong>${esc(x.p.name)}</strong><small>Varian: ${esc(x.v.name||'Standard')}</small><small>${money(x.price)} per item</small><div class="line-price">${money(x.price*x.qty)}</div></div><div class="cart-line-actions"><div class="qty"><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${actionArg(x.id)},${actionArg(x.variantId||'default')},1)" ${x.v.stock<=0||x.qty>=x.v.stock?'disabled':''}>＋</button></div><button class="remove-line" onclick="removeCartLine(${actionArg(x.id)},${actionArg(x.variantId||'default')})">Hapus</button></div></div>`).join('')}<div class="cart-summary"><span>Subtotal produk</span><span>${money(total)}</span></div><p class="checkout-note">Harga di atas merupakan subtotal produk. Biaya jasa jastip, ongkir, dan ketersediaan akhir akan dikonfirmasi admin melalui WhatsApp.</p></section><section class="checkout-panel"><h3>Checkout</h3><p class="note">Lengkapi informasi berikut sebelum melanjutkan ke WhatsApp.</p><form id="checkoutForm"><div class="field"><label for="customerName">Nama lengkap *</label><input id="customerName" maxlength="120" autocomplete="name" required placeholder="Nama penerima"></div><div class="field"><label for="customerPhone">Nomor WhatsApp *</label><input id="customerPhone" maxlength="24" autocomplete="tel" type="tel" required placeholder="08xxxxxxxxxx"></div><div class="field"><label for="customerAddress">Alamat pengiriman (opsional)</label><textarea id="customerAddress" maxlength="500" autocomplete="street-address" placeholder="Alamat lengkap jika menggunakan pengiriman"></textarea></div><div class="field"><label for="customerNote">Catatan pesanan (opsional)</label><textarea id="customerNote" maxlength="500" placeholder="Catatan ukuran, warna, atau permintaan khusus"></textarea></div><div class="cart-summary"><span>Total produk</span><span>${money(total)}</span></div><button class="primary" type="submit" ${checkoutBusy || !storePhone ? 'disabled' : ''}>${checkoutBusy ? 'Memeriksa katalog…' : 'Buat pesanan & buka WhatsApp'}</button><p class="note" role="status">${storePhone ? '' : 'Checkout menunggu admin mengatur nomor WhatsApp toko.'}</p><div role="status" id="orderFeedback"></div></form><p class="checkout-note">WhatsApp langsung membuka ringkasan pesanan. Tekan Kirim untuk menghubungi admin. Status pencatatan bisa dilihat di tab TITIPIN.</p></section></div>`;const form=$("checkoutForm");
   for(const id of ["customerName","customerPhone","customerAddress","customerNote"]) {
     $(id).value=checkoutDraft[id] || "";
   }
@@ -544,14 +565,21 @@ let pendingCheckout = null, latestReceipt = null;
 function pendingStorageKey() { return "titipin_pending_order:" + getApiUrl(); }
 function getPendingCheckout() {
   if (pendingCheckout?.shop === getApiUrl()) return pendingCheckout;
+  let saved;
+  try {saved=sessionStorage.getItem(pendingStorageKey());} catch {}
   try {
-    const value = JSON.parse(sessionStorage.getItem(pendingStorageKey()));
-    if (value?.shop === getApiUrl() && Array.isArray(value.input?.items)) return value;
+    const value=JSON.parse(saved || stored(pendingStorageKey()));
+    if(value && value.shop===getApiUrl() && /^[a-f0-9]{32}$/.test(value.input?.key) && Array.isArray(value.input.items))return value;
   } catch {}
   return null;
 }
 function rememberPending(value) {
+  const previous=getPendingCheckout();
   pendingCheckout = value;
+  try {
+    if(value)localStorage.setItem(pendingStorageKey(),JSON.stringify(value));
+    else if(JSON.parse(stored(pendingStorageKey()))?.input.key===previous?.input.key)localStorage.removeItem(pendingStorageKey());
+  } catch {}
   try {
     if (value) sessionStorage.setItem(pendingStorageKey(),JSON.stringify(value));
     else sessionStorage.removeItem(pendingStorageKey());
@@ -587,94 +615,134 @@ function orderWhatsAppUrl(phone, message) {
   const number = phoneNumber(phone);
   return number ? "https://wa.me/" + number + "?text=" + encodeURIComponent(message) : "";
 }
-function orderMessage(record,customer) {
-  return ["Halo "+CONFIG.STORE_NAME+", saya ingin mengonfirmasi pesanan "+record.number+".",
+function orderMessage(record,customer,draft=false) {
+  return ["Halo "+CONFIG.STORE_NAME+", saya ingin "+(draft?"memesan":"mengonfirmasi pesanan")+(record.number?" "+record.number:"")+".",
+    ...(draft ? ["Mohon konfirmasi ketersediaan dan harga akhir."] : []),
     ...record.items.map(x=>x.name+" ("+x.variant+") × "+x.qty+" = "+money(x.price*x.qty)),
-    "Subtotal produk: "+money(record.total),
+    (draft?"Perkiraan subtotal: ":"Subtotal produk: ")+money(record.total),
     ...(customer ? ["Nama: "+customer.name,"WhatsApp: "+customer.phone,"Alamat: "+(customer.address||"–"),"Catatan: "+(customer.note||"–")] : []),
-    "Cek status: "+storeUrl(trackingPath(record.number))].join("\n");
+    ...(record.number ? ["Cek status: "+storeUrl(trackingPath(record.number))] : [])].join("\n");
 }
 function cartMatches(lines) {
   return cart.length===lines.length && lines.every(line=>cart.some(x=>x.id===line.id &&
     (x.variantId||"default")===line.variantId && x.qty===line.qty));
 }
-async function submitPendingOrder(pending) {
-  if (checkoutBusy || !pending) return;
-  checkoutBusy=true;
-  const form=$("checkoutForm");
-  if(form)form.inert=true;
-  const retry=$("retryCheckout");
-  if(retry)retry.disabled=true;
-  const feedback=$("orderFeedback") || $("trackResult");
-  if(feedback)feedback.textContent="Mencatat pesanan…";
+function pendingNumber(input) {
+  return input.instant ? "TT-"+input.key.slice(0,16).toUpperCase().match(/.{4}/g).join("-") : "";
+}
+function checkoutRecord(pending, number, date) {
+  const items=pending.input.items.map(({name,variant,price,qty})=>({name,variant,price,qty}));
+  return {number,date,shop:pending.shop,items,total:items.reduce((sum,i)=>sum+i.qty*i.price,0)};
+}
+function pendingChat(pending) {
+  const number=pendingNumber(pending.input);
+  const record=checkoutRecord(pending,number);
+  return orderWhatsAppUrl(pending.storePhone || storePhone,orderMessage(record,pending.input,true));
+}
+async function orderRequest(payload, endpoint) {
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))throw Error("URL toko belum terhubung.");
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),15000);
   try {
-    const input=pending.input;
-    const result=await post({action:"createOrder",...input});
-    if (!result.success) {
-      if (["catalog_changed","invalid_order"].includes(result.code)) {
+    const body=new URLSearchParams({orderReply:"json",payload:JSON.stringify(payload)});
+    const response=await fetch(endpoint,{method:"POST",credentials:"omit",signal:controller.signal,
+      body,keepalive:body.toString().length<=60000});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(typeof data?.success!=="boolean")throw Error();
+    return data;
+  } catch {
+    // Beberapa browser membatasi respons lintas origin. Kirim ulang dengan kunci yang sama.
+    return post(payload,endpoint,15000);
+  } finally {clearTimeout(timer);}
+}
+let syncNotice="",lastSyncAttempt=0;
+function redrawCheckout() {
+  if(view==="cart")renderCartPage();
+  else if(view==="track")renderTracking(new URLSearchParams(location.hash.split("?")[1]).get("order") || "");
+}
+async function submitPendingOrder(pending) {
+  if(checkoutBusy || !pending || pending.shop!==getApiUrl())return;
+  rememberPending(pending);
+  checkoutBusy=true;
+  lastSyncAttempt=Date.now();
+  syncNotice="Toko sedang memeriksa pesanan. WhatsApp bisa dibuka sekarang.";
+  redrawCheckout();
+  try {
+    const result=await orderRequest({action:"createOrder",...pending.input},pending.shop);
+    if(pending.shop!==getApiUrl())return;
+    if(!result.success){
+      if(["catalog_changed","invalid_order","number_conflict"].includes(result.code)){
         rememberPending(null);
-        cartNotice=result.message;
-        checkoutBusy=false;
-        await load();
+        cartNotice=(result.message || "Periksa kembali pesanan.")+" Jika pesan WhatsApp sudah dikirim, beri tahu admin tentang perubahan ini.";
+        checkoutDraft={customerName:pending.input.name,customerPhone:pending.input.phone,customerNote:pending.input.note,customerAddress:pending.input.address};
+        if(view==="track" && (!location.hash.includes("order=") || location.hash==="#"+trackingPath(pendingNumber(pending.input))))navigate("/cart");
+        toast(cartNotice);
+        void load();
+        return;
       }
-      throw Error(result.message || "Pesanan belum dapat dicatat.");
+      throw Error(result.message || "Toko belum mengonfirmasi pencatatan.");
     }
-    const record={number:result.order.number,date:result.order.createdAt,shop:pending.shop,
-      items:input.items.map(({name,variant,price,qty})=>({name,variant,price,qty})),
-      total:input.items.reduce((sum,x)=>sum+x.price*x.qty,0)};
-    latestReceipt={record,phone:pending.storePhone,message:orderMessage(record,input)};
+    if(!/^TT-(?:[A-F0-9]{4}-){3}[A-F0-9]{4}$/.test(result.order?.number))throw Error("Jawaban toko belum lengkap.");
+    const record=checkoutRecord(pending,result.order.number,result.order.createdAt);
+    latestReceipt={record,phone:pending.storePhone,message:orderMessage(record,pending.input)};
     if(!orderHistory.some(x=>x.number===record.number && x.shop===record.shop))orderHistory.unshift(record);
-    if(cartMatches(input.items))cart=[];
+    if(cartMatches(pending.input.items))cart=[];
     checkoutDraft={};cartNotice="";
-    saveLocal();
-    rememberPending(null);
-    // Simpan halaman tanda terima sebagai tujuan tombol Kembali dari WhatsApp.
-    const receiptHash = "#" + trackingPath(record.number);
-    try {
-      history.replaceState(history.state, "", receiptHash);
+    saveLocal();rememberPending(null);
+    const requested=pendingNumber(pending.input);
+    if(requested && requested!==record.number)latestReceipt.correction=true;
+    if(view==="cart" || (view==="track" && (!location.hash.includes("order=") || location.hash==="#"+trackingPath(requested)))){
+      history.replaceState(history.state,"","#"+trackingPath(record.number));
       renderRoute(result.order);
-    } catch {
-      navigate(trackingPath(record.number));
-    }
-    const destination = orderWhatsAppUrl(latestReceipt.phone, latestReceipt.message);
-    if (destination) {
-      try { window.location.assign(destination); }
-      catch { toast("Pesanan tercatat. Gunakan tombol Buka WhatsApp untuk melanjutkan."); }
-    } else {
-      toast("Pesanan tercatat. Nomor WhatsApp toko belum tersedia.");
-    }
+    }else if(view==="track")redrawCheckout();
   } catch(error) {
-    if(feedback?.isConnected)feedback.textContent=error.message;
-    toast(error.message);
-    if(getPendingCheckout() && view==="cart")renderCartPage();
+    syncNotice="Pencatatan belum terkonfirmasi. Anda bisa membuka WhatsApp atau mencoba sinkronisasi lagi dengan pesanan yang sama.";
   } finally {
     checkoutBusy=false;
-    if(form)form.inert=false;
-    if(retry)retry.disabled=false;
-    const active=$("retryCheckout");
-    if(active)active.disabled=false;
+    if(getPendingCheckout())redrawCheckout();
   }
 }
-
+function resumeCheckout() {
+  const pending=getPendingCheckout();
+  if(pending?.createdAt && Date.now()-pending.createdAt<86400000 && document.visibilityState!=="hidden" && navigator.onLine && Date.now()-lastSyncAttempt>5000)
+    void submitPendingOrder(pending);
+}
 function checkout(event) {
   event.preventDefault();
-  if (checkoutBusy || catalogState!=="live")return;
+  if(checkoutBusy || catalogState!=="live")return;
   const existing=getPendingCheckout();
-  if(existing)return submitPendingOrder(existing);
-  const form=event.currentTarget;
-  const name=$("customerName").value.trim(), phone=phoneNumber($("customerPhone").value);
+  if(existing){redrawCheckout();return;}
+  const name=$("customerName").value.trim(),phone=phoneNumber($("customerPhone").value);
   if(!name || !phone){toast("Isi nama dan nomor WhatsApp yang valid.");return;}
   const items=cartEntries().map(x=>({id:x.id,variantId:x.v.id,name:x.p.name,variant:x.v.name,price:x.price,qty:x.qty}));
   if(!items.length || !storePhone)return;
-  const input={key:uniqueId(),name,phone,address:$("customerAddress").value.trim(),note:$("customerNote").value.trim(),items};
-  for(const field of form.querySelectorAll("input,textarea"))checkoutDraft[field.id]=field.value;
-  const pending={shop:getApiUrl(),storePhone,input};
+  const input={instant:true,key:uniqueId(),name,phone,address:$("customerAddress").value.trim(),note:$("customerNote").value.trim(),items};
+  const pending={shop:getApiUrl(),createdAt:Date.now(),storePhone,input};
   rememberPending(pending);
-  return submitPendingOrder(pending);
+  const url=pendingChat(pending);
+  try {window.open(url,"_blank","noopener,noreferrer");} catch {}
+  void submitPendingOrder(pending);
 }
-
+function finishManualCheckout() {
+  const pending=getPendingCheckout();
+  if(checkoutBusy || !pending)return;
+  if(!window.confirm("Admin sudah menangani pesanan ini melalui chat? Tutup pengingat di perangkat ini dan kosongkan keranjang yang sesuai. Pesanan di toko tetap tersimpan jika sudah tercatat."))return;
+  rememberPending(null);
+  if(cartMatches(pending.input.items))cart=[];
+  checkoutDraft={};cartNotice="Checkout lokal ditutup.";syncNotice="";
+  saveLocal();redrawCheckout();
+}
 function pendingPanel() {
-  return '<div class="order-box"><strong>Checkout sebelumnya belum menerima jawaban.</strong><p>Lanjutkan untuk mendapatkan nomor dari permintaan yang sama.</p><button id="retryCheckout" class="secondary" onclick="submitPendingOrder(getPendingCheckout())">Lanjutkan checkout sebelumnya</button><p id="orderFeedback" role="status"></p></div>';
+  const pending=getPendingCheckout();
+  if(!pending)return "";
+  const url=pendingChat(pending),number=pendingNumber(pending.input);
+  return `<section class="order-box pending-card"><strong>${number ? esc(number) : "Checkout sebelumnya"}</strong>
+    <p role="status">${esc(syncNotice || "Ringkasan siap dikirim ke admin. Pencatatan toko masih menunggu konfirmasi.")}</p>
+    ${url ? `<a class="primary wa-link" target="_blank" rel="noopener noreferrer" href="${esc(url)}" onclick="setTimeout(()=>submitPendingOrder(getPendingCheckout()),0)">Buka WhatsApp ↗</a>` : ""}
+    <div><button type="button" class="secondary" onclick="submitPendingOrder(getPendingCheckout())" ${checkoutBusy?"disabled":""}>Coba sinkronkan lagi</button>
+    <a class="secondary" href="#/">Kembali ke katalog</a></div>
+    ${!checkoutBusy ? '<button type="button" class="secondary" onclick="finishManualCheckout()">Sudah ditangani admin? Tutup checkout</button>' : ""}</section>`;
 }
 function orderTime(value) {
   return new Date(value).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
@@ -687,8 +755,8 @@ function renderTracking(number,confirmedOrder) {
   const phone=receipt?.phone || storePhone;
   const waUrl=receipt || record ? orderWhatsAppUrl(phone,receipt?.message || orderMessage(record)) : "";
   page.innerHTML=`<h1>Cek status pesanan</h1>
-    ${receipt ? '<p>Pesanan sudah tercatat. Jika WhatsApp belum terbuka, gunakan tombol di bawah.</p>' : ''}
-    ${waUrl ? `<a class="primary wa-link" href="${esc(waUrl)}" >Buka WhatsApp ↗</a>` : ''}
+    ${receipt?.correction ? '<p>Pesanan tercatat dengan nomor terbaru. Kirim nomor ini ke admin melalui WhatsApp.</p>' : receipt ? '<p>Pesanan sudah tercatat. Jika WhatsApp belum terbuka, gunakan tombol di bawah.</p>' : ''}
+    ${waUrl ? `<a class="primary wa-link" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">Buka WhatsApp ↗</a>` : ''}
     <form id="trackForm" class="order-box"><label for="trackNumber">Nomor pesanan TITIPIN</label>
       <input id="trackNumber" required maxlength="32" autocomplete="off" autocapitalize="characters" placeholder="TT-XXXX-XXXX-XXXX-XXXX" value="${esc(number)}">
       <button class="primary" type="submit">Cek status</button><div id="trackResult" role="status"></div></form>
@@ -704,7 +772,7 @@ function renderTracking(number,confirmedOrder) {
     const button=form.querySelector("button");
     button.disabled=true;result.textContent="Memeriksa status…";
     try {
-      const data=await post({action:"trackOrder",number:field.value});
+      const data=await orderRequest({action:"trackOrder",number:field.value},getApiUrl());
       if(!data.success)throw Error(data.message);
       showStatus(data.order);
     } catch(error){result.textContent=error.message;} finally{button.disabled=false;}
@@ -717,54 +785,75 @@ function renderTracking(number,confirmedOrder) {
     if(normalized===number)check();else navigate(trackingPath(normalized));
   };
   if(number && confirmedOrder?.number===number)showStatus(confirmedOrder);
+  else if(number && number===pendingNumber(getPendingCheckout()?.input || {}))result.textContent="Menunggu pencatatan toko.";
   else if(number)check();
 }
 
 function renderAdminOrders() {
   const root=$("adminContent");
-  root.innerHTML=`<h3>Pesanan</h3><form id="orderSearch" class="admin-filters">
-    <input aria-label="Cari nomor pesanan" placeholder="Cari nomor pesanan" maxlength="32">
-    <button class="secondary">Cari</button><button class="secondary" type="button" id="orderRefresh">Muat ulang</button></form>
-    <div role="status" id="orderListMessage"></div><div id="adminOrders"></div>
-    <button id="moreOrders" class="secondary" hidden>Pesanan sebelumnya</button>`;
-  const list=$("adminOrders"),message=$("orderListMessage"),more=$("moreOrders"),search=$("orderSearch");
-  let cursor=0, serial=0, currentSearch="";
+  root.innerHTML=`<h3>Pesanan</h3><form id="orderSearch" class="order-tools">
+    <label>Nomor pesanan<input type="search" placeholder="TT-XXXX-XXXX-XXXX-XXXX" maxlength="32"></label>
+    <label>Status<select id="orderFilter"><option value="">Semua status</option></select></label>
+    <button class="secondary" type="submit">Cari</button><button class="secondary" type="button" id="orderRefresh">Muat ulang</button></form>
+    <p role="status" id="orderListMessage"></p><div id="adminOrders"></div>
+    <button id="moreOrders" type="button" class="secondary" hidden>Tampilkan lebih banyak</button>`;
+  const list=$("adminOrders"),message=$("orderListMessage"),more=$("moreOrders"),search=$("orderSearch"),filter=$("orderFilter");
+  let cursor=0,serial=0,currentSearch="",currentStatus="";
   function card(order,states) {
     const box=document.createElement("article"),detail=order.detail;
-    box.className="order-box";
-    box.innerHTML=`<strong>${esc(order.number)}</strong><small>${esc(orderTime(order.createdAt))}</small>
-      <div>${esc(detail.name)} · ${esc(detail.phone)}</div>
+    box.className="order-box admin-order";
+    box.innerHTML=`<header class="order-line"><div><strong>${esc(order.number)}</strong><small>${esc(orderTime(order.createdAt))}</small></div>
+      <span class="order-state"></span></header>
+      <div class="order-line"><div><b>${esc(detail.name)}</b><small>${esc(detail.phone)}</small></div><b>${money(detail.total)}</b></div>
+      <details><summary>Rincian pesanan · ${detail.items.reduce((n,i)=>n+i.qty,0)} barang</summary>
       <ul>${detail.items.map(i=>`<li>${esc(i.name)} · ${esc(i.variant)} × ${Number(i.qty)} — ${money(i.qty*i.price)}</li>`).join("")}</ul>
-      <b>Subtotal ${money(detail.total)}</b>${detail.address?`<div>Alamat: ${esc(detail.address)}</div>`:''}
-      ${detail.note?`<div>Catatan: ${esc(detail.note)}</div>`:''}
-      <label>Status pesanan <select>${states.map(s=>`<option ${s===order.status?'selected':''}>${esc(s)}</option>`).join("")}</select></label>
-      <button class="secondary" type="button">Simpan status</button><small role="status"></small>`;
+      ${detail.address?`<p><b>Alamat</b><br>${esc(detail.address)}</p>`:''}
+      ${detail.note?`<p><b>Catatan pelanggan</b><br>${esc(detail.note)}</p>`:''}</details>
+      <div class="order-actions"><label>Ubah status<select>${states.map(s=>`<option ${s===order.status?'selected':''}>${esc(s)}</option>`).join("")}</select></label>
+      <button class="primary" type="button" disabled>Simpan status</button>
+      <a class="secondary" target="_blank" rel="noopener noreferrer">Chat pelanggan ↗</a></div><small role="status"></small>`;
     const select=box.querySelector("select"),button=box.querySelector("button"),feedback=box.querySelector('[role="status"]');
+    function showSaved() {
+      box.querySelector(".order-state").textContent=order.status;
+      const chat=box.querySelector("a");
+      const url=orderWhatsAppUrl(detail.phone,"Halo "+detail.name+", pesanan "+order.number+" berstatus "+order.status+".\n"+storeUrl(trackingPath(order.number)));
+      if(url)chat.href=url;else chat.hidden=true;
+      select.value=order.status;
+    }
+    showSaved();
+    select.onchange=()=>{button.disabled=select.value===order.status;};
     button.onclick=async()=>{
-      button.disabled=true;
+      const selected=select.value;
+      button.disabled=true;select.disabled=true;feedback.textContent="Menyimpan perubahan…";
       try {
-        const r=await adminCall({action:"updateOrderStatus",number:order.number,status:select.value,version:order.version});
+        const r=await adminCall({action:"updateOrderStatus",number:order.number,status:selected,version:order.version});
         if(!r.success)throw Error(r.message);
-        order=r.order;
+        order=r.order;showSaved();
         feedback.textContent="Tersimpan · "+orderTime(order.updatedAt);
-      } catch(error){feedback.textContent=error.message;} finally{button.disabled=false;}
+        if(currentStatus && order.status!==currentStatus && box.isConnected)await fetchPage();
+      } catch(error){feedback.textContent=error.message+" Gunakan Muat ulang untuk melihat status terbaru.";}
+      finally{button.disabled=select.value===order.status;select.disabled=false;}
     };
     return box;
   }
   async function fetchPage(append=false) {
     const ticket=++serial;
-    if(!append){list.replaceChildren();cursor=0;currentSearch=search.querySelector("input").value.trim();}
-    message.textContent="";list.setAttribute("aria-busy","true");more.disabled=true;
+    if(!append){cursor=0;currentSearch=search.querySelector("input").value.trim();currentStatus=filter.value;list.replaceChildren();}
+    message.textContent="Mengambil daftar pesanan…";list.setAttribute("aria-busy","true");more.disabled=true;
     try {
-      const r=await adminCall({action:"adminOrders",number:currentSearch,before:append?cursor:0});
+      const r=await adminCall({action:"adminOrders",number:currentSearch,status:currentStatus,before:append?cursor:0});
       if(ticket!==serial || !list.isConnected)return;
       if(!r.success)throw Error(r.message);
+      filter.replaceChildren(new Option("Semua status",""),...r.states.map(s=>new Option(s,s)));
+      filter.value=currentStatus;
       list.append(...r.orders.map(o=>card(o,r.states)));
-      cursor=r.next;message.textContent=list.childElementCount?"":"Belum ada pesanan yang cocok.";
-    } catch(error){if(ticket===serial)message.textContent=error.message;}
+      cursor=r.next;
+      message.textContent=list.childElementCount ? list.childElementCount+" pesanan ditampilkan." : currentSearch || currentStatus ? "Tidak ada pesanan yang cocok. Ubah nomor atau status pencarian." : "Belum ada pesanan tercatat.";
+    } catch(error){if(ticket===serial)message.textContent=error.message+" Tekan Muat ulang untuk mencoba lagi.";}
     finally{if(ticket===serial){list.removeAttribute("aria-busy");more.disabled=false;more.hidden=!cursor;}}
   }
   search.onsubmit=e=>{e.preventDefault();fetchPage();};
+  filter.onchange=()=>fetchPage();
   $("orderRefresh").onclick=()=>fetchPage();
   more.onclick=()=>fetchPage(true);
   fetchPage();
@@ -1117,7 +1206,10 @@ async function removeProduct(id){let p=adminProducts.find(x=>x.id===id);if(!p)re
 async function refreshAdmin(){try{if(!await getAdminProducts())return;syncCatalog();dashboard();toast('Data diperbarui.')}catch(e){toast(e.message)}}
 function setView(v){if(v==="track"){navigate("/track");return}if(v==="orders"){orders();return}if(v==="contact"){wa("Halo "+CONFIG.STORE_NAME+", saya ingin bertanya mengenai layanan jastip.");return}if(v==="admin"){openAdmin();return}view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='favorites'){category='All products';renderCategories();render();navigate('/');setTimeout(()=>render(),0)}else if(v==='orders')orders();else if(v==='contact')wa(`Halo ${CONFIG.STORE_NAME}, saya ingin bertanya mengenai layanan jastip.`);else if(v==='admin')openAdmin();else{category='All products';renderCategories();navigate('/');if(v==='explore')setTimeout(scrollToCatalog,30)}}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('searchInput').addEventListener('input',()=>{if(view==='cart'||view==='product'||view==='track'||view==='admin'){view='home';navigate('/')}render()});$('sortSelect').addEventListener('change',render);$('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',renderRoute);updateCount();document.addEventListener("keydown",e=>{if(e.key==="Escape"){const el=document.querySelector(".backdrop.open");if(el)closeModal(el.id)}});
-if(!catalogRouteNeedsData())renderRoute();
+window.addEventListener("online",resumeCheckout);
+window.addEventListener("pageshow",resumeCheckout);
+document.addEventListener("visibilitychange",resumeCheckout);
+if(!catalogRouteNeedsData() || (location.hash==="#/cart" && getPendingCheckout()))renderRoute();
 load();
 
 </script>
